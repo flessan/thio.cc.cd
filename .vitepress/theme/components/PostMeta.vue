@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 
-const props = defineProps<{ date: string }>()
+const props = withDefaults(defineProps<{ date: string; locale?: string }>(), { locale: 'en-US' })
 
 const minutes = ref(0)
 
