@@ -4,7 +4,7 @@ author:
   name: M. Thio Saputra
 date: "2026-08-24"
 description: "Why Flessan keeps multiple small websites for different projects, how each site serves a purpose, and what building them teaches along the way."
-image: /images/covers/internet-of-thio.jpg
+image: /images/covers/internet-of-thio.webp
 imageAlt: "Cover artwork representing the collection of small websites in the Flessan ecosystem"
 inLanguage: "id"
 keywords:
@@ -19,7 +19,7 @@ keywords:
 
 # Many small sites
 
-<PostMeta date="2026-08-24"></PostMeta>
+<PostMeta date="2026-08-24" locale="id-ID"></PostMeta>
 <PostTools></PostTools>
 
 Kalau dilihat sekilas, sudut internetku lebih mirip kota kecil daripada satu website: ada [flessan.pages.dev](https://flessan.pages.dev), [flessan.github.io](https://flessan.github.io), [gdips.pages.dev](https://gdips.pages.dev), [tune.thio.cc.cd](https://tune.thio.cc.cd), [text.thio.qzz.io](https://text.thio.qzz.io), dan sekarang [thio.cc.cd](https://thio.cc.cd). Wajar kalau muncul pertanyaan: kenapa gak dijadikan satu website besar aja?
