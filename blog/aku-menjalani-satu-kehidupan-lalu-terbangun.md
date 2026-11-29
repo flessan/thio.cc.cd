@@ -19,7 +19,7 @@ keywords:
 
 # Aku menjalani satu kehidupan, lalu terbangun
 
-<PostMeta date="2026-11-29"></PostMeta>
+<PostMeta date="2026-11-29" locale="id-ID"></PostMeta>
 <PostTools></PostTools>
 
 Ada jenis mimpi buruk yang tidak membutuhkan hantu, monster, atau sesuatu yang mengejar kita. Setidaknya, itu yang sedang aku alami belakangan ini.
