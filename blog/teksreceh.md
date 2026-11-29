@@ -4,7 +4,7 @@ author:
   name: M. Thio Saputra
 date: "2026-09-01"
 description: "teksreceh is an Indonesian internet text generator for alay, UwU, Rimsvek, binary text, and other playful ways of typing online."
-image: /images/covers/teksreceh.jpg
+image: /images/covers/teksreceh.webp
 imageAlt: "Cover artwork for teksreceh, a collection of Indonesian internet text styles"
 inLanguage: "id"
 keywords:
@@ -19,7 +19,7 @@ keywords:
 
 # teksreceh: a museum of +62 typing
 
-<PostMeta date="2026-09-01"></PostMeta>
+<PostMeta date="2026-09-01" locale="id-ID"></PostMeta>
 <PostTools></PostTools>
 
 Internet Indonesia punya cara ngetiknya sendiri. Ada era huruf gede-kecil campur, vokal dipanjangin, angka jadi pengganti huruf, sampai gaya tulisan yang kalau dibaca keras-keras malah bikin kita mempertanyakan keputusan hidup.
