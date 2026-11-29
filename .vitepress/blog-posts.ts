@@ -39,7 +39,7 @@ export const blogPosts: BlogPost[] = [
     date: '2026-10-31',
     description: 'What building and publishing 8.css has taught me about visual details, maintaining a fork, documentation, package names, and the unglamorous work of shipping.',
     category: 'Frontend & packaging',
-    image: 'https://pixabay.com/service/license-summary/',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&h=840&q=85',
     imageAlt: 'A laptop displaying a windows 8 on a desk',
     language: 'en',
     topics: ['CSS', '8.css', 'npm', 'packaging', 'windows 8', 'open source']
@@ -176,4 +176,4 @@ export const blogPosts: BlogPost[] = [
     language: 'id',
     topics: ['personal', 'web', 'learning', 'story']
   }
-]
+].sort((a, b) => b.date.localeCompare(a.date))
