@@ -2,9 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { blogPosts } from '../../blog-posts'
 
-withDefaults(defineProps<{ limit?: number }>(), { limit: 3 })
-
-const props = defineProps<{ limit?: number }>()
+const props = withDefaults(defineProps<{ limit?: number }>(), { limit: 3 })
 const posts = computed(() => blogPosts.slice(0, Math.max(1, props.limit ?? 3)))
 const failedImages = ref(new Set<string>())
 
