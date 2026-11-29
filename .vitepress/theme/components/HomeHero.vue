@@ -947,4 +947,64 @@ html[data-motion='playful'] .hero-figure {
   transform: none;
   will-change: auto;
 }
+
+/* Material 3 Expressive home composition */
+.hero {
+  margin: 0 0 3rem;
+  padding: clamp(1.25rem, 3vw, 2.45rem);
+  border-radius: 38px 38px 38px 14px;
+  background: var(--md-surface-container-low);
+}
+
+.hero-title {
+  font-size: clamp(2.9rem, 5.4vw, 4.65rem);
+  font-weight: 550;
+  letter-spacing: -0.05em;
+}
+
+.hero-chip {
+  min-height: 36px;
+  border-radius: 16px 999px 999px 16px;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
+}
+
+.hero-chip-dot {
+  background: var(--md-tertiary);
+  box-shadow: none;
+}
+
+.hero-btn {
+  min-height: 48px;
+  border-radius: 18px 999px 999px 18px;
+  padding-inline: 1.35rem;
+  font-weight: 600;
+}
+
+.hero-btn-filled {
+  box-shadow: none;
+}
+
+.hero-btn-tonal {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.hero-stats {
+  margin-top: 1.85rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+@media (max-width: 767px) {
+  .hero {
+    padding: 1rem;
+    border-radius: 28px 28px 28px 12px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.65rem, 12vw, 3.6rem);
+  }
+}
+
 </style>
