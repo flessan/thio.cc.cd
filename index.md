@@ -30,6 +30,14 @@ Reach me at [tio@cc.cc](mailto:tio@cc.cc)<CopyButton text="tio@cc.cc" label="Cop
 
 ## Latest Posts
 
+<BlogPost image="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&h=840&q=85" category="Personal notes">
+
+**[Aku menjalani satu kehidupan, lalu terbangun](./blog/aku-menjalani-satu-kehidupan-lalu-terbangun.md)**
+<br>Tentang mimpi yang terasa seperti kehidupan panjang, dan perasaan yang tertinggal setelah bangun
+<br>November 29, 2026
+
+</BlogPost>
+
 <BlogPost image="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&h=840&q=85" category="Web security & tooling">
 
 **[Could an authenticator live in the browser?](./blog/browser-authenticator.md)**
