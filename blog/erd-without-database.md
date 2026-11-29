@@ -19,7 +19,7 @@ keywords:
 
 # ERD tetap berguna meski aplikasinya tanpa database
 
-<PostMeta date="2026-11-03"></PostMeta>
+<PostMeta date="2026-11-03" locale="id-ID"></PostMeta>
 <PostTools></PostTools>
 
 Ada satu hal menarik dari tugas kejuruan yang sedang aku kerjakan: rancangan ERD tetap diminta, tetapi aplikasi Android-nya tidak menggunakan database dan datanya bersifat konstan.
