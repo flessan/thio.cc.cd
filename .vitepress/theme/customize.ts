@@ -45,8 +45,8 @@ export interface Engine {
 }
 
 export const ACCENTS: Array<{ id: AccentId; label: string; swatch: string }> = [
-  { id: 'violet', label: 'Violet', swatch: '#6750a4' },
   { id: 'cobalt', label: 'Cobalt', swatch: '#0b57d0' },
+  { id: 'violet', label: 'Violet', swatch: '#6750a4' },
   { id: 'emerald', label: 'Emerald', swatch: '#00696d' },
   { id: 'amber', label: 'Amber', swatch: '#a97400' },
   { id: 'rose', label: 'Rose', swatch: '#a93b57' },
@@ -195,7 +195,7 @@ export const ENGINE_PREFIXES: Record<string, EngineId> = {
 const STORAGE_KEY = 'flessan-playground-v1'
 
 export const DEFAULT_SETTINGS: Settings = {
-  accent: 'violet',
+  accent: 'cobalt',
   paper: 'paper',
   corners: 'soft',
   motion: 'playful',
