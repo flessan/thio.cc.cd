@@ -15,7 +15,7 @@ keywords:
   - "open source maintenance"
 ---
 
-<BlogCover src="https://cdn12.picryl.com/photo/2016/12/31/windows-8-internet-online-computer-communication-04620e-1024.jpg" alt="A laptop displaying a code editor on a desk" credit="Image via Pixabay" license-url="https://pixabay.com/service/license-summary/" />
+<BlogCover src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&h=840&q=85" alt="A laptop displaying code on a wooden desk" credit="Image via Unsplash" license-url="https://unsplash.com/license" />
 
 # Making an old desktop style reusable on the web
 
