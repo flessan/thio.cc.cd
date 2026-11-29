@@ -1,0 +1,229 @@
+/*
+ * Material 3 Expressive refinements for thio.cc.cd.
+ * Flat tonal surfaces, more confident type and shape hierarchy, and motion
+ * that clarifies navigation without turning the site into an animation demo.
+ */
+
+:root {
+  --md-seed: #0b57d0;
+  --md-primary: #0b57d0;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3e3fd;
+  --md-on-primary-container: #041e49;
+  --md-tertiary: #7b4b5b;
+  --md-tertiary-container: #ffd9e2;
+  --md-on-tertiary-container: #31111d;
+
+  --md-shape-xs: 6px;
+  --md-shape-sm: 12px;
+  --md-shape-md: 16px;
+  --md-shape-lg: 22px;
+  --md-shape-xl: 30px;
+  --md-shape-2xl: 38px;
+
+  --md-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-ease-emphasized-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-ease-emphasized-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+  --md-duration-short: 180ms;
+  --md-duration-medium: 340ms;
+  --md-duration-long: 560ms;
+  --vp-nav-height: 68px;
+}
+
+html[data-motion='playful'] {
+  --md-duration-short: 190ms;
+  --md-duration-medium: 380ms;
+  --md-duration-long: 620ms;
+  --reveal-duration: 680ms;
+  --reveal-y: 16px;
+}
+
+html[data-motion='calm'] {
+  --md-duration-short: 140ms;
+  --md-duration-medium: 240ms;
+  --md-duration-long: 360ms;
+  --reveal-duration: 360ms;
+  --reveal-y: 8px;
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: 0.12px;
+}
+
+.VPNavBar,
+.VPNavBar.top,
+.VPNavBar:not(.has-sidebar):not(.top) {
+  min-height: var(--vp-nav-height);
+  background: var(--md-surface) !important;
+  box-shadow: 0 1px 0 var(--md-outline-variant);
+}
+
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .button {
+  min-height: 40px;
+  padding-inline: 16px;
+  border-radius: 18px;
+  font-weight: 550;
+}
+
+.VPNavBarMenuLink.active {
+  border-radius: 18px;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.VPNavBarMenuLink:hover,
+.VPNavBarMenuGroup .button:hover {
+  border-radius: 18px;
+  background: var(--md-surface-container-high);
+}
+
+.VPNavBarSearch .DocSearch-Button,
+.VPNavBarSearch button {
+  min-height: 42px;
+  border-radius: 16px;
+  background: var(--md-surface-container-high);
+}
+
+.VPSidebar {
+  background: var(--md-surface);
+}
+
+.VPSidebarItem .item {
+  min-height: 42px;
+  border-radius: 16px;
+}
+
+.VPSidebarItem.is-active > .item {
+  background: var(--md-secondary-container);
+}
+
+.VPDoc .content-container {
+  max-width: 780px;
+}
+
+.Layout.home-page .VPDoc .content-container,
+.Layout.home-page .VPDoc .content {
+  max-width: 1240px;
+}
+
+.Layout.wide-page .VPDoc .content-container,
+.Layout.wide-page .VPDoc .content {
+  max-width: 1200px;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4 {
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 550;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.vp-doc h2 {
+  margin-top: 2.8rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.vp-doc h3 {
+  font-size: 1.16rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc p,
+.vp-doc li {
+  line-height: 1.78;
+}
+
+.vp-doc blockquote {
+  margin: 1.8rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--md-primary);
+  border-radius: 0 22px 22px 0;
+  background: var(--md-surface-container-low);
+}
+
+.vp-doc blockquote p {
+  color: var(--md-on-surface);
+}
+
+.vp-doc hr {
+  margin: 2.6rem 0;
+  border-color: var(--md-outline-variant);
+}
+
+.vp-doc .custom-block {
+  border-radius: 24px;
+}
+
+.VPLocalSearchBox .shell {
+  border-radius: 30px !important;
+}
+
+.VPLocalSearchBox .result {
+  min-height: 54px;
+  border-radius: 18px !important;
+}
+
+.VPFooter {
+  margin-top: 2rem;
+  background: var(--md-surface-container-low);
+}
+
+.VPFooter .container {
+  max-width: 1200px;
+}
+
+.VPButton {
+  min-height: 44px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --vp-nav-height: 60px;
+  }
+
+  .VPNavBarMenuLink,
+  .VPNavBarMenuGroup .button {
+    min-height: 44px;
+  }
+
+  .Layout.home-page .VPDoc .content-container,
+  .Layout.home-page .VPDoc .content,
+  .Layout.wide-page .VPDoc .content-container,
+  .Layout.wide-page .VPDoc .content {
+    max-width: 100%;
+  }
+
+  .vp-doc h1 {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+
+  .vp-doc h2 {
+    margin-top: 2.2rem;
+  }
+
+  .VPFooter {
+    padding-bottom: 76px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
