@@ -4,7 +4,7 @@ author:
   name: M. Thio Saputra
 date: "2026-09-04"
 description: "slate-de is an early Rust and Wayland desktop environment experiment that explores terminal-first, keyboard-driven workspaces built around panes."
-image: /images/covers/slate-de.jpg
+image: /images/covers/slate-de.webp
 imageAlt: "Cover artwork for the slate-de terminal-focused desktop experiment"
 inLanguage: "en"
 keywords:
