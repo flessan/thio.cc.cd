@@ -28,8 +28,6 @@ Reach me at [tio@cc.cc](mailto:tio@cc.cc)<CopyButton text="tio@cc.cc" label="Cop
 
 <LatestUpdate></LatestUpdate>
 
-## Latest Posts
-
 <LatestPosts :limit="3" />
 
 
