@@ -5,15 +5,6 @@
  */
 
 :root {
-  --md-seed: #0b57d0;
-  --md-primary: #0b57d0;
-  --md-on-primary: #ffffff;
-  --md-primary-container: #d3e3fd;
-  --md-on-primary-container: #041e49;
-  --md-tertiary: #7b4b5b;
-  --md-tertiary-container: #ffd9e2;
-  --md-on-tertiary-container: #31111d;
-
   --md-shape-xs: 6px;
   --md-shape-sm: 12px;
   --md-shape-md: 16px;
@@ -30,7 +21,6 @@
   --md-duration-long: 560ms;
   --vp-nav-height: 68px;
 }
-
 html[data-motion='playful'] {
   --md-duration-short: 190ms;
   --md-duration-medium: 380ms;
