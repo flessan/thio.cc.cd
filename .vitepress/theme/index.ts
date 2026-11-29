@@ -25,6 +25,7 @@ import { installLightbox } from './lightbox'
 import BlogCover from './components/BlogCover.vue'
 import BlogPost from './components/BlogPost.vue'
 import BlogDirectory from './components/BlogDirectory.vue'
+import LatestPosts from './components/LatestPosts.vue'
 import PostTools from './components/PostTools.vue'
 import EducatorInvite from './components/EducatorInvite.vue'
 import YouTubeVideo from './components/YouTubeVideo.vue'
@@ -155,6 +156,7 @@ export default {
     app.component('BlogCover', BlogCover)
     app.component('BlogPost', BlogPost)
     app.component('BlogDirectory', BlogDirectory)
+    app.component('LatestPosts', LatestPosts)
     app.component('PostTools', PostTools)
     app.component('EducatorInvite', EducatorInvite)
     app.component('YouTubeVideo', YouTubeVideo)
