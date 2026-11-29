@@ -8,9 +8,10 @@ const root = process.cwd()
 function frontmatterValue(markdown: string, key: string): string {
   const frontmatter = markdown.match(/^---\s*\n([\s\S]*?)\n---/m)?.[1]
   if (!frontmatter) throw new Error('Missing YAML frontmatter')
-  const match = frontmatter.match(new RegExp('^' + key + ':\\s*["\\']?([^"\\'\\n]+)', 'm'))
-  if (!match) throw new Error('Missing frontmatter field: ' + key)
-  return match[1].trim()
+  const line = frontmatter.split('\n').find((item) => item.startsWith(key + ':'))
+  if (!line) throw new Error('Missing frontmatter field: ' + key)
+  const value = line.slice(key.length + 1).trim()
+  return value.startsWith('"') && value.endsWith('"') ? value.slice(1, -1) : value
 }
 
 describe('blog catalogue', () => {
