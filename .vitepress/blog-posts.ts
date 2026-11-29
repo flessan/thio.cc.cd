@@ -12,6 +12,17 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'aku-menjalani-satu-kehidupan-lalu-terbangun',
+    title: 'Aku menjalani satu kehidupan, lalu terbangun',
+    date: '2026-11-29',
+    description: 'Tentang mimpi buruk yang tidak menghadirkan hantu, tetapi meninggalkan perasaan seolah-olah aku baru saja menjalani satu kehidupan penuh sebelum akhirnya terbangun.',
+    category: 'Personal notes',
+    image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'Pegunungan gelap di bawah langit malam yang dipenuhi bintang',
+    language: 'id',
+    topics: ['mimpi buruk', 'pengalaman mimpi', 'tidur', 'emosi', 'cerita pribadi']
+  },
+  {
     slug: 'browser-authenticator',
     title: 'Could an authenticator live in the browser?',
     date: '2026-11-02',
