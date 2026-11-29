@@ -895,7 +895,7 @@ ${items}
     ['meta', { name: 'format-detection', content: 'telephone=no' }],
     ['meta', { name: 'referrer', content: 'strict-origin-when-cross-origin' }],
     // Apply the visitor's playground choices before first paint (no flash).
-    ['script', {}, `(function(){try{var s=JSON.parse(localStorage.getItem('flessan-playground-v1')||'{}');var d=document.documentElement;d.dataset.accent=s.accent||'violet';d.dataset.paper=s.paper||'paper';d.dataset.corners=s.corners||'soft';d.dataset.motion=s.motion||'playful';d.dataset.density=s.density||'cozy'}catch(e){}})();`]
+    ['script', {}, `(function(){try{var s=JSON.parse(localStorage.getItem('flessan-playground-v1')||'{}');var d=document.documentElement;d.dataset.accent=s.accent||'cobalt';d.dataset.paper=s.paper||'paper';d.dataset.corners=s.corners||'soft';d.dataset.motion=s.motion||'playful';d.dataset.density=s.density||'cozy'}catch(e){}})();`]
   ],
 
   themeConfig: {
