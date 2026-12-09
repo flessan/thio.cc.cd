@@ -217,3 +217,32 @@ body {
     scroll-behavior: auto;
   }
 }
+
+
+/* GSAP-enhanced link underline. The base link remains fully usable when
+   JavaScript or the optional animation CDN is unavailable. */
+a[data-gsap-underline] {
+  --gsap-underline-progress: 0;
+  --gsap-underline-origin: left center;
+  position: relative;
+}
+
+a[data-gsap-underline]::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: -0.14em;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(var(--gsap-underline-progress));
+  transform-origin: var(--gsap-underline-origin);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a[data-gsap-underline]::after {
+    transform: none;
+    opacity: 0;
+  }
+}

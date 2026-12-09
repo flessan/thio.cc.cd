@@ -101,7 +101,14 @@ const ICONS: Record<string, IconDef> = {
   target: { paths: ['M12 3v3M12 18v3M3 12h3M18 12h3'], circles: [[12, 12, 6], [12, 12, 2]] },
   play: { paths: ['M8 5l11 7-11 7V5z'] },
   more: { paths: ['M6 12h.5M12 12h.5M18 12h.5'] },
-  'wifi': { paths: ['M4 9a13 13 0 0 1 16 0', 'M7 12.5a8.5 8.5 0 0 1 10 0', 'M10 16a4 4 0 0 1 4 0', 'M12 19v.5'] }
+  'wifi': { paths: ['M4 9a13 13 0 0 1 16 0', 'M7 12.5a8.5 8.5 0 0 1 10 0', 'M10 16a4 4 0 0 1 4 0', 'M12 19v.5'] },
+  globe: {
+    paths: ['M3.5 12h17', 'M12 3.5a8.5 8.5 0 1 0 0 17a8.5 8.5 0 0 0 0-17z', 'M12 3.5c2.3 2.4 3.4 5.2 3.4 8.5s-1.1 6.1-3.4 8.5', 'M12 3.5C9.7 5.9 8.6 8.7 8.6 12s1.1 6.1 3.4 8.5']
+  },
+  mail: { paths: ['M3.5 6h17v12h-17z', 'M4 7l8 6 8-6'] },
+  message: { paths: ['M4 5.5h16v11H9l-5 3v-14z', 'M8 10.5h.01M12 10.5h.01M16 10.5h.01'] },
+  music: { paths: ['M14 4v11.5', 'M14 4l6-1v11.5', 'M14 15.5a3 3 0 1 1-2.5-2.9', 'M20 14.5a3 3 0 1 1-2.5-2.9'] },
+  file: { paths: ['M6 3.5h8l4 4V20H6z', 'M14 3.5v4h4', 'M9 12h6', 'M9 16h6'] }
 }
 
 const props = withDefaults(
@@ -113,7 +120,7 @@ const props = withDefaults(
   { size: 24, label: '' }
 )
 
-const icon = computed<IconDef>(() => ICONS[props.name] ?? { paths: ['M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z'] })
+const icon = computed<IconDef>(() => ICONS[props.name] ?? ICONS.globe)
 const size = computed(() => (typeof props.size === 'number' ? `${props.size}px` : props.size))
 </script>
 
