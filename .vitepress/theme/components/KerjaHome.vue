@@ -126,7 +126,8 @@ function hostOf(url: string) {
   }
 }
 
-function shortcutIcon(item: Pick<Shortcut, 'name' | 'url'>): string {
+function shortcutIcon(item: Pick<Shortcut, 'name' | 'url' | 'icon'>): string {
+  if (item.icon.startsWith('icon:')) return item.icon.slice(5)
   const value = `${item.name} ${hostOf(item.url)}`.toLowerCase()
   if (/github/.test(value)) return 'github'
   if (/mail|gmail|outlook|yahoo/.test(value)) return 'mail'
@@ -697,7 +698,7 @@ defineExpose({ focusSearch })
                   <path d="M12 8v4l3 2" />
                 </svg>
                 <img
-                  v-else-if="item.icon && !failed.has(item.icon)"
+                  v-else-if="item.icon && !item.icon.startsWith('icon:') && !failed.has(item.icon)"
                   :src="item.icon"
                   alt=""
                   width="16"
@@ -763,7 +764,7 @@ defineExpose({ focusSearch })
             <div class="k-card-main">
               <span class="k-icon">
                 <img
-                  v-if="!failed.has(item.icon)"
+                  v-if="!item.icon.startsWith('icon:') && !failed.has(item.icon)"
                   :src="item.icon"
                   alt=""
                   width="20"
@@ -823,7 +824,7 @@ defineExpose({ focusSearch })
           >
             <span class="k-icon k-icon-sm">
               <img
-                v-if="!failed.has(item.icon)"
+                v-if="!item.icon.startsWith('icon:') && !failed.has(item.icon)"
                 :src="item.icon"
                 alt=""
                 width="16"
@@ -893,7 +894,7 @@ defineExpose({ focusSearch })
                 <div class="k-card-main">
                   <span class="k-icon">
                     <img
-                      v-if="!failed.has(item.icon)"
+                      v-if="!item.icon.startsWith('icon:') && !failed.has(item.icon)"
                       :src="item.icon"
                       alt=""
                       width="20"
