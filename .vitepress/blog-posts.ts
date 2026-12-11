@@ -10,7 +10,7 @@ export type BlogPost = {
   topics: string[]
 }
 
-export const blogPosts: BlogPost[] = [
+export const blogPosts: BlogPost[] = ([
   {
     slug: 'aku-menjalani-satu-kehidupan-lalu-terbangun',
     title: 'Aku menjalani satu kehidupan, lalu terbangun',
@@ -176,4 +176,4 @@ export const blogPosts: BlogPost[] = [
     language: 'id',
     topics: ['personal', 'web', 'learning', 'story']
   }
-].sort((a, b) => b.date.localeCompare(a.date))
+] satisfies BlogPost[]).sort((a, b) => b.date.localeCompare(a.date))

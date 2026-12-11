@@ -12,6 +12,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import WorkspaceIcon from './WorkspaceIcon.vue'
 import WeatherIcon from './WeatherIcon.vue'
+import WeatherMap from './WeatherMap.vue'
 import RegionMap from './RegionMap.vue'
 import { workspace, rememberLocation } from '../../kerja/state'
 import {
@@ -67,12 +68,15 @@ const provinceMeta = ref<ProvinceMeta[]>([])
 const loadingLocations = ref(false)
 const loadError = ref('')
 const mapVisible = ref(false)
-const mapAvailable = ref(false)
 const activeIndex = ref(0)
+const selectedDayDate = ref('')
 const now = ref(new Date())
 
 const selected = computed(() => weatherLocation.value)
 const forecast = computed(() => weather.forecast)
+const selectedDay = computed(
+  () => forecast.value?.days.find((day) => day.date === selectedDayDate.value) ?? forecast.value?.days[0] ?? null
+)
 const current = computed(() => {
   if (!forecast.value) return null
   const nowMs = now.value.getTime()
@@ -150,17 +154,6 @@ async function ensureLocations() {
   } finally {
     loadingLocations.value = false
   }
-}
-
-function detectMap() {
-  if (typeof window === 'undefined') return
-  mapAvailable.value = window.matchMedia('(min-width: 1025px)').matches
-  try {
-    mapAvailable.value = mapAvailable.value && Boolean(document.createElement('canvas').getContext('2d'))
-  } catch {
-    mapAvailable.value = false
-  }
-  if (mapAvailable.value) mapVisible.value = true
 }
 
 function openPicker() {
@@ -270,8 +263,17 @@ watch([query, province, island], () => {
   activeIndex.value = 0
 })
 
+watch(
+  forecast,
+  (value) => {
+    if (!value?.days.some((day) => day.date === selectedDayDate.value)) {
+      selectedDayDate.value = value?.days[0]?.date ?? ''
+    }
+  },
+  { immediate: true }
+)
+
 onMounted(async () => {
-  detectMap()
   if (!selected.value) await ensureLocations()
   if (selected.value && !weather.forecast && !weather.loading) {
     await loadWeather(selected.value.adm4)
@@ -640,44 +642,58 @@ function removeLocation() {
       </div>
 
       <div v-else-if="forecast && current">
-        <section class="kw-weather-hero kw-reveal">
-          <div>
-            <span class="kw-eyebrow" style="color: currentColor; opacity: 0.7">
-              {{ locationLabel(forecast.location) }}
-            </span>
-            <div class="kw-weather-now">
-              <span class="kw-weather-icon">
-                <WeatherIcon :kind="current.kind" :size="46" />
+        <div class="kw-weather-overview kw-reveal">
+          <section class="kw-weather-hero">
+            <div class="kw-weather-main">
+              <span class="kw-eyebrow" style="color: currentColor; opacity: 0.72">
+                {{ locationLabel(forecast.location) }}
               </span>
-              <div>
-                <p class="kw-weather-temp">{{ current.temperature }}<sup>°C</sup></p>
-                <span class="kw-weather-desc">{{ current.desc }}</span>
-                <span class="kw-weather-sub">
-                  Feels like {{ current.descEn || current.desc }} · {{ current.localTime }} local ·
-                  updated {{ updatedLabel }}
+              <div class="kw-weather-now">
+                <span class="kw-weather-icon">
+                  <WeatherIcon :kind="current.kind" :size="46" />
                 </span>
+                <div>
+                  <p class="kw-weather-temp">{{ current.temperature }}<sup>°C</sup></p>
+                  <span class="kw-weather-desc">{{ current.desc }}</span>
+                  <span class="kw-weather-sub">
+                    {{ current.localTime }} local time · Updated {{ updatedLabel || 'just now' }}
+                  </span>
+                </div>
+              </div>
+              <span v-if="weather.loading" class="kw-weather-updating" role="status">
+                <WorkspaceIcon name="refresh" :size="14" />
+                Updating forecast…
+              </span>
+            </div>
+            <div class="kw-weather-facts">
+              <div class="kw-fact">
+                <WorkspaceIcon name="humidity" :size="16" />
+                <span>{{ current.humidity }}% humidity</span>
+              </div>
+              <div class="kw-fact">
+                <WorkspaceIcon name="wind" :size="16" />
+                <span>{{ current.windSpeed }} km/h {{ current.windDirection }}</span>
+              </div>
+              <div class="kw-fact">
+                <WorkspaceIcon name="eye" :size="16" />
+                <span>{{ current.visibility || 'Visibility n/a' }}</span>
+              </div>
+              <div class="kw-fact">
+                <WorkspaceIcon name="umbrella" :size="16" />
+                <span>{{ current.precipitationMm }} mm precipitation</span>
               </div>
             </div>
-          </div>
-          <div class="kw-weather-facts">
-            <div class="kw-fact">
-              <WorkspaceIcon name="humidity" :size="16" />
-              <span>{{ current.humidity }}% humidity</span>
-            </div>
-            <div class="kw-fact">
-              <WorkspaceIcon name="wind" :size="16" />
-              <span>{{ current.windSpeed }} km/h {{ current.windDirection }}</span>
-            </div>
-            <div class="kw-fact">
-              <WorkspaceIcon name="eye" :size="16" />
-              <span>{{ current.visibility || 'Visibility n/a' }}</span>
-            </div>
-            <div class="kw-fact">
-              <WorkspaceIcon name="umbrella" :size="16" />
-              <span>{{ current.precipitationMm }} mm precipitation</span>
-            </div>
-          </div>
-        </section>
+          </section>
+          <WeatherMap
+            :location="locationLabel(forecast.location)"
+            :province="forecast.location.provinsi"
+            :latitude="forecast.location.latitude"
+            :longitude="forecast.location.longitude"
+            :kind="current.kind"
+            :temperature="current.temperature"
+            :description="current.desc"
+          />
+        </div>
 
         <div v-if="weather.stale || weather.fromCache" class="kw-notice kw-notice--warning kw-mt-sm">
           <WorkspaceIcon name="info" :size="18" />
@@ -692,25 +708,33 @@ function removeLocation() {
           <header class="kw-section-head">
             <h2>
               <WorkspaceIcon name="calendar" :size="18" />
-              Three-day timeline
+              Three-day forecast
             </h2>
-            <span class="kw-hint">Times are local to {{ forecast.location.kotkab || forecast.location.provinsi }}</span>
+            <span class="kw-hint">Local time · {{ forecast.location.kotkab || forecast.location.provinsi }}</span>
           </header>
-          <div class="kw-days">
-            <article v-for="day in forecast.days" :key="day.date" class="kw-day">
-              <header class="kw-day-head">
-                <strong>{{ day.label }}</strong>
-                <span>{{ day.date }}</span>
-              </header>
-              <div class="kw-slots">
-                <div v-for="slot in day.slots" :key="slot.time" class="kw-slot">
-                  <time :datetime="slot.time">{{ slot.localTime }}</time>
-                  <WeatherIcon :kind="slot.kind" :size="20" />
-                  <span class="kw-slot-desc">{{ slot.desc }}</span>
-                  <span class="kw-slot-temp">{{ slot.temperature }}°</span>
-                  <span v-if="slot.precipitationMm > 0" class="kw-rain">{{ slot.precipitationMm }} mm</span>
-                </div>
-              </div>
+          <div class="kw-day-selector" role="group" aria-label="Choose forecast day">
+            <button
+              v-for="(day, index) in forecast.days"
+              :key="day.date"
+              type="button"
+              :class="{ 'is-active': selectedDay?.date === day.date }"
+              :aria-pressed="selectedDay?.date === day.date"
+              @click="selectedDayDate = day.date"
+            >
+              <span>{{ index === 0 ? 'Today' : index === 1 ? 'Tomorrow' : day.label }}</span>
+              <small>{{ day.date }}</small>
+            </button>
+          </div>
+          <div v-if="selectedDay" class="kw-hours-grid">
+            <article v-for="slot in selectedDay.slots" :key="slot.time" class="kw-hour-card">
+              <time :datetime="slot.time">{{ slot.localTime }}</time>
+              <WeatherIcon :kind="slot.kind" :size="25" />
+              <strong>{{ slot.temperature }}°</strong>
+              <span class="kw-hour-desc">{{ slot.desc }}</span>
+              <span v-if="slot.precipitationMm > 0" class="kw-rain">
+                <WorkspaceIcon name="umbrella" :size="13" />
+                {{ slot.precipitationMm }} mm
+              </span>
             </article>
           </div>
         </section>
