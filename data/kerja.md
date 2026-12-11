@@ -1,6 +1,6 @@
 # Kerja shortcut library
 
-This file is the source of truth for the `/kerja` workspace. Keep one table per category. Each row has a display name, destination URL, and either an icon image URL or a built-in `icon:<name>` SVG.
+This file is the source of truth for the `/kerja` workspace. Keep one table per category. Each row has a display name, destination URL, and a direct image URL for the icon.
 
 ## Sosial media
 
@@ -39,7 +39,7 @@ This file is the source of truth for the `/kerja` workspace. Keep one table per 
 
 | Name | Link | Icon |
 | --- | --- | --- |
-| Kontekstual | https://dotkonteks.pages.dev/coba | icon:code |
+| Kontekstual | https://dotkonteks.pages.dev/coba | https://cdn.simpleicons.org/kodi |
 | ResonTune | https://resontune.pages.dev/ | https://cdn.simpleicons.org/musicbrainz |
 | Telegraph Cloud Console | https://telestorage.pages.dev/console | https://cdn.simpleicons.org/telegram |
 | Admin Panel Everywhere | https://admin-panel-everywhere.pages.dev/ | https://cdn.simpleicons.org/cloudflarepages |

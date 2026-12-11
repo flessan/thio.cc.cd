@@ -263,30 +263,15 @@ function parseKerjaShortcuts(markdown: string): KerjaShortcut[] {
       throw new Error(`Invalid shortcut row in data/kerja.md at line ${index + 1}. Expected Name | Link | Icon.`)
     }
 
-    let linkUrl: URL
-    try {
-      linkUrl = new URL(url)
-    } catch {
-      throw new Error(`Invalid link URL in data/kerja.md at line ${index + 1}: ${url}`)
-    }
-    if (linkUrl.protocol !== 'https:' && linkUrl.protocol !== 'http:') {
-      throw new Error(`Only HTTP(S) links are allowed in data/kerja.md at line ${index + 1}.`)
-    }
-
-    // Built-in icon tokens render from the local WorkspaceIcon SVG set.
-    if (icon.startsWith('icon:')) {
-      if (!/^icon:[a-z][a-z0-9-]*$/.test(icon)) {
-        throw new Error(`Invalid built-in icon in data/kerja.md at line ${index + 1}: ${icon}`)
-      }
-    } else {
-      let iconUrl: URL
+    for (const [kind, value] of [['link', url], ['icon', icon]] as const) {
+      let parsed: URL
       try {
-        iconUrl = new URL(icon)
+        parsed = new URL(value)
       } catch {
-        throw new Error(`Invalid icon URL in data/kerja.md at line ${index + 1}: ${icon}`)
+        throw new Error(`Invalid ${kind} URL in data/kerja.md at line ${index + 1}: ${value}`)
       }
-      if (iconUrl.protocol !== 'https:' && iconUrl.protocol !== 'http:') {
-        throw new Error(`Only HTTP(S) icon URLs are allowed in data/kerja.md at line ${index + 1}.`)
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        throw new Error(`Only HTTP(S) ${kind} URLs are allowed in data/kerja.md at line ${index + 1}.`)
       }
     }
 

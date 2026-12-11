@@ -108,7 +108,10 @@ const ICONS: Record<string, IconDef> = {
   mail: { paths: ['M3.5 6h17v12h-17z', 'M4 7l8 6 8-6'] },
   message: { paths: ['M4 5.5h16v11H9l-5 3v-14z', 'M8 10.5h.01M12 10.5h.01M16 10.5h.01'] },
   music: { paths: ['M14 4v11.5', 'M14 4l6-1v11.5', 'M14 15.5a3 3 0 1 1-2.5-2.9', 'M20 14.5a3 3 0 1 1-2.5-2.9'] },
-  file: { paths: ['M6 3.5h8l4 4V20H6z', 'M14 3.5v4h4', 'M9 12h6', 'M9 16h6'] }
+  file: { paths: ['M6 3.5h8l4 4V20H6z', 'M14 3.5v4h4', 'M9 12h6', 'M9 16h6'] },
+  dashboard: {
+    paths: ['M4 4.5h7v7H4z', 'M13 4.5h7v7h-7z', 'M4 13.5h7v6H4z', 'M13 13.5h7v6h-7z']
+  }
 }
 
 const props = withDefaults(
