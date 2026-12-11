@@ -6,7 +6,7 @@ import {
 
 describe('lightweight weather map helpers', () => {
   it('projects Indonesian coordinates into the local map viewBox', () => {
-    expect(projectWeatherPoint(0, 118)).toEqual({
+    expect(projectWeatherPoint(-2.6, 118.05)).toEqual({
       x: 400,
       y: 160
     })

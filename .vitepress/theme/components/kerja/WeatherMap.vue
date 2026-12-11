@@ -48,7 +48,7 @@ onMounted(async () => {
   <section class="kw-weather-map" aria-label="Weather location map">
     <header class="kw-weather-map-head">
       <div>
-        <span class="kw-eyebrow">Forecast map</span>
+        <span class="kw-eyebrow">Forecast location</span>
         <strong>{{ location }}</strong>
         <span>{{ province }}</span>
       </div>
@@ -81,7 +81,7 @@ onMounted(async () => {
         </g>
       </svg>
       <div v-else class="kw-weather-map-placeholder" role="status">
-        <WorkspaceIcon :name="unavailable ? 'map' : 'loader'" :size="25" />
+        <WorkspaceIcon name="map" :size="25" />
         <span>{{ unavailable ? 'Map preview unavailable' : 'Loading local map…' }}</span>
       </div>
       <div class="kw-weather-map-caption">
