@@ -32,7 +32,7 @@ Reach me at [tio@cc.cc](mailto:tio@cc.cc)<CopyButton text="tio@cc.cc" label="Cop
 
 
 
-Checkout all posts at the [Blog](./blog.md) - or subscribe with [RSS](./feed.xml).
+Checkout all posts at the [Blog](./blog.md) - or subscribe with [RSS](https://feeds.feedburner.com/flessan).
 <GithubActivity :limit="3"></GithubActivity>
 
 ## Other resources

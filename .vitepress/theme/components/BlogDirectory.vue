@@ -124,7 +124,7 @@ watch([selectedCategory, selectedYear], async () => {
           Some are technical, some are personal. All written along the way.
         </p>
         <div class="archive-actions">
-          <a class="action-filled" href="/feed.xml" data-gsap-underline>
+          <a class="action-filled" href="https://feeds.feedburner.com/flessan" data-gsap-underline>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="5" cy="19" r="1.3"></circle>
               <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path>

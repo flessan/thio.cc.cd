@@ -29,7 +29,7 @@ License: MIT for code; posts are (c) M. Thio Saputra unless stated otherwise
 - [Kontekstual](https://thio.cc.cd/blog/kontekstual-language)
 
 ## Feeds and machine-readable data
-- [RSS](https://thio.cc.cd/feed.xml)
+- [RSS](https://feeds.feedburner.com/flessan)
 - [JSON Feed](https://thio.cc.cd/feed.json)
 - [Sitemap](https://thio.cc.cd/sitemap.xml)
 - [Kerja shortcuts JSON](https://thio.cc.cd/kerja-shortcuts.json)
