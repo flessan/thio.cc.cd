@@ -12,6 +12,39 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = ([
   {
+    slug: 'minimalist-terminal-task-ux',
+    title: 'A terminal task manager should make the next action obvious',
+    date: '2026-12-21',
+    description: 'Notes from refining a keyboard-first Todoist TUI on Linux: clearer focus, faster task actions, trustworthy sync, and settings that belong in the interface.',
+    category: 'Linux & desktop software',
+    image: 'https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A laptop screen displaying source code',
+    language: 'en',
+    topics: ['Linux', 'TUI', 'Todoist', 'keyboard UX', 'Hyprland']
+  },
+  {
+    slug: 'qr-code-is-the-main-action',
+    title: 'The QR code is the main action, not the whole screen',
+    date: '2026-12-16',
+    description: 'A follow-up to a streaming overlay design: making the QR code easy to scan, keeping its instructions visible, and avoiding controls viewers do not need.',
+    category: 'Streaming & community tools',
+    image: 'https://images.unsplash.com/photo-1595079676339-1534801ad6cf?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A QR code printed on a small card',
+    language: 'en',
+    topics: ['OBS', 'streaming', 'QR code', 'overlay design', 'accessibility']
+  },
+  {
+    slug: 'streaming-overlay-live-state',
+    title: 'A streaming overlay needs a clear live state',
+    date: '2026-12-12',
+    description: 'Design notes for a small OBS community-share tool: separate submission and overlay surfaces, explicit live and offline states, and a hosting stack that stays simple.',
+    category: 'Streaming & community tools',
+    image: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'Stage lighting at a live music event',
+    language: 'en',
+    topics: ['OBS', 'streaming', 'Cloudflare Pages', 'community', 'moderation']
+  },
+  {
     slug: 'aku-menjalani-satu-kehidupan-lalu-terbangun',
     title: 'Aku menjalani satu kehidupan, lalu terbangun',
     date: '2026-11-29',
