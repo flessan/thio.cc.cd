@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 
 const props = withDefaults(defineProps<{ date: string; locale?: string }>(), { locale: 'en-US' })
 
 const minutes = ref(0)
 
-const formatted = new Date(`${props.date}T12:00:00`).toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric'
-})
+const formatted = computed(() =>
+  new Date(`${props.date}T12:00:00`).toLocaleDateString(props.locale, {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  })
+)
 
 // Count the article itself, not the reading controls or navigation around it.
 onMounted(() => {
@@ -28,7 +30,8 @@ onMounted(() => {
 
 <template>
   <p class="post-meta">
-    {{ formatted }}<template v-if="minutes"> · {{ minutes }} min read</template>
+    <time :datetime="props.date">{{ formatted }}</time>
+    <template v-if="minutes"> · {{ minutes }} min read</template>
   </p>
 </template>
 
