@@ -19,6 +19,10 @@ describe('blog catalogue', () => {
     const slugs = blogPosts.map((post) => post.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
 
+    for (const post of blogPosts) {
+      expect(post.date, post.slug + ' uses an ISO calendar date').toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+
     for (let index = 1; index < blogPosts.length; index += 1) {
       expect(blogPosts[index - 1].date >= blogPosts[index].date).toBe(true)
     }
