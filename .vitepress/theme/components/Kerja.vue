@@ -300,7 +300,7 @@ onBeforeUnmount(() => {
         </a>
 
         <div class="kw-brand">
-          <span class="kw-brand-mark" aria-hidden="true">K</span>
+          <span class="kw-brand-mark" aria-hidden="true"><WorkspaceIcon name="dashboard" :size="22" /></span>
           <span class="kw-brand-text">
             <strong>Kerja</strong>
             <span>{{ activeLabel }} · personal workspace</span>

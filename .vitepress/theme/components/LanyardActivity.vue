@@ -810,7 +810,12 @@ onUnmounted(() => {
               <a v-for="member in activeMembers" :key="member.id" class="guild-member" :class="{ 'member-is-link': member.id.length > 10 }" :href="member.id.length > 10 ? 'https://discord.com/users/' + member.id : undefined" :aria-label="member.id.length > 10 ? 'Open Discord profile for ' + member.username : undefined" :target="member.id.length > 10 ? '_blank' : undefined" :rel="member.id.length > 10 ? 'noopener noreferrer' : undefined">
                 <span class="member-avatar-wrap">
                   <img v-if="member.avatar_url" :src="member.avatar_url" alt="" width="32" height="32" loading="lazy" />
-                  <span v-else class="member-avatar-fallback">{{ (member.username || '?').slice(0, 1).toUpperCase() }}</span>
+                  <span v-else class="member-avatar-fallback" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" focusable="false">
+                      <circle cx="12" cy="8" r="3.4" />
+                      <path d="M4.5 20c.6-3.5 3.5-5.8 7.5-5.8s6.9 2.3 7.5 5.8" />
+                    </svg>
+                  </span>
                   <span class="member-status-dot" :data-status="member.status || 'online'"></span>
                 </span>
                 <span class="member-name">{{ member.username }}</span><span v-if="member.game?.name" class="member-game">{{ member.game.name }}</span>
@@ -1110,7 +1115,8 @@ onUnmounted(() => {
 .guild-member.member-is-link:hover .member-name { color: var(--discord-text); text-decoration: underline; }
 .member-avatar-wrap { position: relative; display: block; flex: 0 0 32px; width: 32px; height: 32px; }
 .member-avatar-wrap img, .member-avatar-fallback { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-.member-avatar-fallback { background: var(--discord-card); color: var(--discord-text-soft); font-size: .72rem; font-weight: 800; }
+.member-avatar-fallback { background: var(--discord-card); color: var(--discord-text-soft); }
+.member-avatar-fallback svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .member-status-dot { position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border: 2px solid var(--discord-panel); border-radius: 50%; background: #23a55a; }
 .member-status-dot[data-status="idle"] { background: #f0b232; }
 .member-status-dot[data-status="dnd"] { background: #f23f43; }

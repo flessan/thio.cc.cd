@@ -7,6 +7,7 @@ import DefaultTheme from 'vitepress/theme'
 import './style.css'
 import './expressive.css'
 import { installMotion } from './motion'
+import { installGsapEffects } from './gsap-effects'
 import { installRipple } from './effects'
 
 import CopyButton from './components/CopyButton.vue'
@@ -174,6 +175,7 @@ export default {
 
     // anime.js-driven page reveals, hero choreography and page transitions
     installMotion(router)
+    installGsapEffects(router)
 
     // Material state layer: ink ripples on every interactive surface
     installRipple()

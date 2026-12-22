@@ -111,14 +111,14 @@ watch(selectedCategory, async () => {
           Some are technical, some are personal. All written along the way.
         </p>
         <div class="archive-actions">
-          <a class="action-filled" href="/feed.xml">
+          <a class="action-filled" href="/feed.xml" data-gsap-underline>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <circle cx="5" cy="19" r="1.3"></circle>
               <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path>
             </svg>
             Subscribe to the feed
           </a>
-          <a class="action-tonal" href="https://t.me/chfless" target="_blank" rel="noreferrer">
+          <a class="action-tonal" href="https://t.me/chfless" target="_blank" rel="noreferrer" data-gsap-underline>
             Telegram updates <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -176,7 +176,8 @@ watch(selectedCategory, async () => {
           </button>
         </label>
 
-        <div class="category-chips" aria-label="Filter articles by category">
+        <div class="category-chips" aria-label="Filter articles by category" data-gsap-tabs>
+          <span class="category-tab-indicator" data-gsap-indicator aria-hidden="true"></span>
           <button
             type="button"
             :aria-pressed="selectedCategory === 'all'"
@@ -213,6 +214,7 @@ watch(selectedCategory, async () => {
         <article class="featured-card">
           <a
             class="featured-visual"
+            data-gsap-clip-reveal="right"
             :href="'/blog/' + featuredPost.slug"
             tabindex="-1"
             aria-hidden="true"
@@ -246,7 +248,7 @@ watch(selectedCategory, async () => {
               <div class="topic-list">
                 <span v-for="topic in featuredPost.topics.slice(0, 3)" :key="topic">{{ topic }}</span>
               </div>
-              <a class="read-link" :href="'/blog/' + featuredPost.slug">
+              <a class="read-link" data-gsap-underline :href="'/blog/' + featuredPost.slug">
                 Read article <span aria-hidden="true">↗</span>
               </a>
             </div>
@@ -257,6 +259,7 @@ watch(selectedCategory, async () => {
           <article v-for="post in remainingPosts" :key="post.slug" class="article-card">
             <a
               class="card-visual"
+              data-gsap-clip-reveal="right"
               :href="'/blog/' + post.slug"
               tabindex="-1"
               aria-hidden="true"
@@ -284,7 +287,7 @@ watch(selectedCategory, async () => {
               <p class="article-description">{{ post.description }}</p>
               <div class="card-bottom">
                 <span class="topic-summary">{{ post.topics.slice(0, 2).join(' · ') }}</span>
-                <a class="read-link" :href="'/blog/' + post.slug" :aria-label="'Read ' + post.title">
+                <a class="read-link" data-gsap-underline :href="'/blog/' + post.slug" :aria-label="'Read ' + post.title">
                   Read <span aria-hidden="true">↗</span>
                 </a>
               </div>
@@ -311,7 +314,7 @@ watch(selectedCategory, async () => {
         <p class="footer-kicker">THAT'S THE NOTEBOOK</p>
         <p>More things are always taking shape somewhere.</p>
       </div>
-      <a href="https://github.com/flessan" target="_blank" rel="noreferrer">
+      <a href="https://github.com/flessan" target="_blank" rel="noreferrer" data-gsap-underline>
         Explore my GitHub <span aria-hidden="true">↗</span>
       </a>
     </footer>
@@ -689,6 +692,7 @@ watch(selectedCategory, async () => {
 }
 
 .category-chips {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -742,6 +746,31 @@ watch(selectedCategory, async () => {
   opacity: 0.72;
   font-size: 0.7rem;
   font-variant-numeric: tabular-nums;
+}
+
+.category-tab-indicator {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  top: 0.1rem;
+  left: 0;
+  height: 2.4rem;
+  border-radius: var(--md-shape-full);
+  background: var(--md-secondary-container);
+  pointer-events: none;
+}
+
+.category-chips.has-gsap-indicator .category-tab-indicator {
+  display: block;
+}
+
+.category-chips button {
+  position: relative;
+  z-index: 1;
+}
+
+.category-chips.has-gsap-indicator button.active {
+  background: transparent;
 }
 
 .results-line {

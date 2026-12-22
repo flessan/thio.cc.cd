@@ -166,14 +166,14 @@ onUnmounted(() => {
         </p>
 
         <div class="hero-actions">
-          <a class="hero-btn hero-btn-filled" href="/blog">
+          <a class="hero-btn hero-btn-filled" href="/blog" data-gsap-underline>
             <span>Read the blog</span>
             <svg aria-hidden="true" viewBox="0 0 24 24">
               <path d="M5 12h13M12.5 6.5L19 12l-6.5 5.5" />
             </svg>
           </a>
-          <a class="hero-btn hero-btn-tonal" href="/projects">Explore projects</a>
-          <a class="hero-support" href="/support">
+          <a class="hero-btn hero-btn-tonal" href="/projects" data-gsap-underline>Explore projects</a>
+          <a class="hero-support" href="/support" data-gsap-underline>
             Support my work <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -195,7 +195,7 @@ onUnmounted(() => {
         </p>
       </div>
 
-      <div ref="art" class="hero-art">
+      <div ref="art" class="hero-art" data-gsap-parallax>
         <div class="hero-shapes" aria-hidden="true">
           <span class="hero-shape hero-shape-a" data-hero-shape></span>
           <span class="hero-shape hero-shape-b" data-hero-shape></span>

@@ -17,6 +17,7 @@ import { isDark, cycleTheme } from '../kerja/appearance'
 import { searchFocusRequest } from '../kerja/ui'
 import { motionLevel, motionProfile, pop } from '../effects'
 import { animate, stagger } from 'animejs'
+import WorkspaceIcon from './kerja/WorkspaceIcon.vue'
 
 type Shortcut = { name: string; url: string; icon: string; category: string }
 type Kind = 'web' | 'shortcut' | 'page' | 'action' | 'history'
@@ -31,7 +32,7 @@ interface Item {
   term?: string
   category?: string
   icon?: string
-  initial?: string
+  iconName?: string
   engine?: Engine
   action?: () => void
 }
@@ -125,10 +126,16 @@ function hostOf(url: string) {
   }
 }
 
-function initials(name: string) {
-  const words = name.replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/)
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase()
-  return `${words[0][0]}${words[1][0]}`.toUpperCase()
+function shortcutIcon(item: Pick<Shortcut, 'name' | 'url'>): string {
+  const value = `${item.name} ${hostOf(item.url)}`.toLowerCase()
+  if (/github/.test(value)) return 'github'
+  if (/mail|gmail|outlook|yahoo/.test(value)) return 'mail'
+  if (/discord|telegram|messenger|whatsapp|chat/.test(value)) return 'message'
+  if (/music|spotify|resontune|soundcloud/.test(value)) return 'music'
+  if (/drive|docs|document|sheet|slide|notion|figma|canva|calendar/.test(value)) return 'file'
+  if (/cloud|storage/.test(value)) return 'cloud'
+  if (/developer|development|npm|stackblitz|mdn|firefox|kontekstual/.test(value)) return 'code'
+  return 'globe'
 }
 
 function markFailed(url: string) {
@@ -256,7 +263,7 @@ const items = computed<Item[]>(() => {
       hint: item.category,
       url: item.url,
       icon: item.icon,
-      initial: initials(item.name),
+      iconName: shortcutIcon(item),
       category: item.category
     })
   )
@@ -699,7 +706,7 @@ defineExpose({ focusSearch })
                   referrerpolicy="no-referrer"
                   @error="markFailed(item.icon!)"
                 />
-                <span v-else class="k-mono">{{ item.initial }}</span>
+                <span v-else class="k-mono"><WorkspaceIcon :name="item.iconName || 'globe'" size="16" /></span>
               </span>
               <span class="k-result-body">
                 <span class="k-result-label">{{ item.label }}</span>
@@ -765,7 +772,7 @@ defineExpose({ focusSearch })
                   referrerpolicy="no-referrer"
                   @error="markFailed(item.icon)"
                 />
-                <span v-else class="k-mono">{{ initials(item.name) }}</span>
+                <span v-else class="k-mono"><WorkspaceIcon :name="shortcutIcon(item)" size="20" /></span>
               </span>
               <a class="k-card-link" :href="item.url" target="_blank" rel="noopener" @click="rememberRecent(item.url)">
                 <span class="k-card-name">{{ item.name }}</span>
@@ -825,7 +832,7 @@ defineExpose({ focusSearch })
                 referrerpolicy="no-referrer"
                 @error="markFailed(item.icon)"
               />
-              <span v-else class="k-mono">{{ initials(item.name) }}</span>
+              <span v-else class="k-mono"><WorkspaceIcon :name="shortcutIcon(item)" size="20" /></span>
             </span>
             <span class="k-recent-name">{{ item.name }}</span>
           </a>
@@ -895,7 +902,7 @@ defineExpose({ focusSearch })
                       referrerpolicy="no-referrer"
                       @error="markFailed(item.icon)"
                     />
-                    <span v-else class="k-mono">{{ initials(item.name) }}</span>
+                    <span v-else class="k-mono"><WorkspaceIcon :name="shortcutIcon(item)" size="20" /></span>
                   </span>
                   <a
                     class="k-card-link"

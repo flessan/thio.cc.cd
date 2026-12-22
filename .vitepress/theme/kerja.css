@@ -48,16 +48,19 @@
 
 .kw-brand-mark {
   display: grid;
+  flex: none;
   place-items: center;
   width: 38px;
   height: 38px;
   border-radius: 13px;
   background: var(--md-primary);
   color: var(--md-on-primary);
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+}
+
+.kw-brand-mark svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.9;
 }
 
 .kw-brand-text {
@@ -1963,7 +1966,6 @@
     width: 34px;
     height: 34px;
     border-radius: 12px;
-    font-size: 0.85rem;
   }
 
   .kw-bar-inner {
@@ -2458,4 +2460,188 @@
 /* Keep Leaflet's bottom controls clear of the attribution strip. */
 .kw-map-canvas .leaflet-bottom {
   bottom: 1.15rem;
+}
+
+
+/* Weather: a compact overview that puts the conditions, map and forecast
+   controls in a clear order without a heavy tile-map dependency. */
+.kw-weather-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.85fr);
+  gap: 0.8rem;
+  align-items: stretch;
+}
+
+.kw-weather-hero {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.15rem;
+  align-content: space-between;
+}
+
+.kw-weather-main {
+  display: grid;
+  align-content: start;
+  gap: 0.55rem;
+}
+
+.kw-weather-updating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: fit-content;
+  color: inherit;
+  font-size: 0.72rem;
+  opacity: 0.82;
+}
+
+.kw-weather-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kw-day-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.kw-day-selector button {
+  display: grid;
+  gap: 0.12rem;
+  min-width: 0;
+  min-height: 3.35rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface-variant);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--md-duration-short) var(--md-ease-standard),
+    border-color var(--md-duration-short) var(--md-ease-standard),
+    color var(--md-duration-short) var(--md-ease-standard);
+}
+
+.kw-day-selector button:hover {
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface);
+}
+
+.kw-day-selector button.is-active {
+  border-color: color-mix(in srgb, var(--md-primary) 38%, var(--md-outline-variant));
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.kw-day-selector button span {
+  overflow: hidden;
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kw-day-selector button small {
+  color: inherit;
+  font-size: 0.67rem;
+  opacity: 0.78;
+}
+
+.kw-hours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 0.5rem;
+}
+
+.kw-hour-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.32rem;
+  min-width: 0;
+  padding: 0.8rem 0.55rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low);
+  text-align: center;
+}
+
+.kw-hour-card time {
+  color: var(--md-on-surface-variant);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.68rem;
+}
+
+.kw-hour-card > strong {
+  color: var(--md-on-surface);
+  font-size: 1.2rem;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.kw-hour-desc {
+  min-height: 2.2em;
+  color: var(--md-on-surface-variant);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.kw-hour-card .kw-rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+@media (max-width: 900px) {
+  .kw-weather-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .kw-weather-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kw-hours-grid {
+    grid-auto-columns: 112px;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+}
+
+@media (max-width: 420px) {
+  .kw-day-selector {
+    gap: 0.3rem;
+  }
+
+  .kw-day-selector button {
+    padding-inline: 0.5rem;
+  }
+
+  .kw-day-selector button span {
+    font-size: 0.75rem;
+  }
+
+  .kw-weather-facts {
+    gap: 0.4rem;
+  }
+
+  .kw-fact {
+    padding: 0.42rem 0.5rem;
+    font-size: 0.68rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw-day-selector button {
+    transition: none;
+  }
 }
