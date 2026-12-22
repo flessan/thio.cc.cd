@@ -6,21 +6,29 @@ import { blogPosts } from '../../blog-posts'
 
 const search = ref('')
 const selectedCategory = ref('all')
+const selectedYear = ref('all')
 const failedImages = ref(new Set<string>())
 const resultsRoot = ref<HTMLElement | null>(null)
 
 const categories = computed(() => [...new Set(blogPosts.map((post) => post.category))])
+const years = computed(() =>
+  [...new Set(blogPosts.map((post) => post.date.slice(0, 4)))].sort((a, b) => b.localeCompare(a))
+)
+const hasFilters = computed(
+  () => Boolean(search.value.trim()) || selectedCategory.value !== 'all' || selectedYear.value !== 'all'
+)
 const filteredPosts = computed(() => {
   const terms = search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean)
 
   return blogPosts.filter((post) => {
     const matchesCategory =
       selectedCategory.value === 'all' || post.category === selectedCategory.value
+    const matchesYear = selectedYear.value === 'all' || post.date.startsWith(selectedYear.value)
     const searchable = [post.title, post.description, post.category, ...post.topics]
       .join(' ')
       .toLocaleLowerCase()
 
-    return matchesCategory && terms.every((term) => searchable.includes(term))
+    return matchesCategory && matchesYear && terms.every((term) => searchable.includes(term))
   })
 })
 
@@ -29,6 +37,10 @@ const remainingPosts = computed(() => filteredPosts.value.slice(1))
 
 function categoryCount(category: string) {
   return blogPosts.filter((post) => post.category === category).length
+}
+
+function yearCount(year: string) {
+  return blogPosts.filter((post) => post.date.startsWith(year)).length
 }
 
 function formatDate(post: (typeof blogPosts)[number]) {
@@ -55,6 +67,7 @@ function sweepImages() {
 function clearFilters() {
   search.value = ''
   selectedCategory.value = 'all'
+  selectedYear.value = 'all'
 }
 
 onMounted(() => {
@@ -66,7 +79,7 @@ onUnmounted(() => {
   window.removeEventListener('load', sweepImages)
 })
 
-watch(selectedCategory, async () => {
+watch([selectedCategory, selectedYear], async () => {
   await nextTick()
   sweepImages()
 
@@ -176,7 +189,18 @@ watch(selectedCategory, async () => {
           </button>
         </label>
 
-        <div class="category-chips" aria-label="Filter articles by category" data-gsap-tabs>
+        <div class="archive-filter-row">
+          <label class="year-filter">
+            <span>Year</span>
+            <select v-model="selectedYear" aria-label="Filter articles by year">
+              <option value="all">All years</option>
+              <option v-for="year in years" :key="year" :value="year">
+                {{ year }} ({{ yearCount(year) }})
+              </option>
+            </select>
+          </label>
+
+          <div class="category-chips" aria-label="Filter articles by category" data-gsap-tabs>
           <span class="category-tab-indicator" data-gsap-indicator aria-hidden="true"></span>
           <button
             type="button"
@@ -196,6 +220,7 @@ watch(selectedCategory, async () => {
           >
             {{ category }} <span>{{ categoryCount(category) }}</span>
           </button>
+          </div>
         </div>
       </div>
 
@@ -203,9 +228,9 @@ watch(selectedCategory, async () => {
         <p>
           <strong>{{ filteredPosts.length }}</strong>
           {{ filteredPosts.length === 1 ? 'article' : 'articles' }}
-          <span v-if="search || selectedCategory !== 'all'"> match your filters</span>
+          <span v-if="hasFilters"> match your filters</span>
         </p>
-        <button v-if="search || selectedCategory !== 'all'" type="button" @click="clearFilters">
+        <button v-if="hasFilters" type="button" @click="clearFilters">
           Clear filters <span aria-hidden="true">×</span>
         </button>
       </div>
@@ -233,7 +258,7 @@ watch(selectedCategory, async () => {
               <span>{{ featuredPost.category }}</span>
               <strong>{{ featuredPost.title }}</strong>
             </span>
-            <span class="visual-label">LATEST NOTE</span>
+            <span class="visual-label">{{ hasFilters ? 'TOP MATCH' : 'LATEST NOTE' }}</span>
           </a>
 
           <div class="featured-content">
@@ -691,7 +716,44 @@ watch(selectedCategory, async () => {
   stroke-linecap: round;
 }
 
+.archive-filter-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.year-filter {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.6rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-full);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface-variant);
+  font-size: 0.78rem;
+}
+
+.year-filter > span {
+  font-weight: 600;
+}
+
+.year-filter select {
+  max-width: 9rem;
+  border: 0;
+  background: transparent;
+  color: var(--md-on-surface);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
 .category-chips {
+  flex: 1 1 auto;
+  min-width: 0;
   position: relative;
   display: flex;
   align-items: center;
@@ -1186,7 +1248,7 @@ watch(selectedCategory, async () => {
   clip-path: inset(50%);
 }
 
-:where(button, input, a):focus-visible {
+:where(button, input, select, a):focus-visible {
   outline: 3px solid var(--md-primary);
   outline-offset: 3px;
 }
@@ -1266,7 +1328,13 @@ watch(selectedCategory, async () => {
     grid-template-columns: 1fr;
   }
 
+  .archive-filter-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .category-chips {
+    width: 100%;
     margin-inline: -0.2rem;
     padding-inline: 0.2rem;
   }

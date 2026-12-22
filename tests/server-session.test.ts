@@ -80,9 +80,11 @@ describe('session crypto', () => {
 
     // Wrong secret
     expect(await open(token, 'b'.repeat(64))).toBeNull()
-    // Tampered ciphertext
+    // Change a high-order encoded character so the decoded ciphertext definitely changes.
+    // Mutating the final base64url character can alter only unused bits and leave bytes intact.
     const parts = token.split('.')
-    const tampered = `${parts[0]}.${parts[1]}.${parts[2].slice(0, -2)}xx`
+    const ciphertextPrefix = parts[2]?.[0] === 'A' ? 'B' : 'A'
+    const tampered = `${parts[0]}.${parts[1]}.${ciphertextPrefix}${parts[2]?.slice(1)}`
     expect(await open(tampered, config.sessionSecret)).toBeNull()
     // Malformed
     expect(await open('nope', config.sessionSecret)).toBeNull()
