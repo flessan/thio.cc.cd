@@ -12,6 +12,39 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = ([
   {
+    slug: 'yazi-file-openers-and-exit-codes',
+    title: 'Yazi, tombol buka, dan arti exit code 127',
+    date: '2026-12-11',
+    description: 'Catatan membedakan aturan opener di Yazi, asosiasi MIME Linux, dan perintah yang benar-benar tersedia di PATH saat file dibuka.',
+    category: 'Linux & desktop software',
+    image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A Linux terminal showing commands',
+    language: 'id',
+    topics: ['Yazi', 'Linux', 'MIME', 'file associations', 'terminal']
+  },
+  {
+    slug: 'template-harus-siap-sebelum-dipakai-ulang',
+    title: 'Template yang belum siap bukan template',
+    date: '2026-12-13',
+    description: 'Tentang memisahkan repository dasar yang reusable dari instance pribadi yang akan dideploy, tanpa mengunci template terlalu cepat.',
+    category: 'Open source & project workflow',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A developer workspace with a laptop and code editor',
+    language: 'id',
+    topics: ['GitHub template', 'Cloudflare Pages', 'deployment', 'open source', 'project structure']
+  },
+  {
+    slug: 'registry-proyek-adalah-peta',
+    title: 'Registry proyek seharusnya menjadi peta, bukan kuburan repository',
+    date: '2026-12-22',
+    description: 'Catatan tentang membuat katalog proyek yang membantu menemukan apa yang sedang dibangun, mana yang aktif, dan ke mana harus melangkah berikutnya.',
+    category: 'Open source & project workflow',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A network of connected points on a digital map',
+    language: 'id',
+    topics: ['project registry', 'open source', 'documentation', 'project management', 'developer workflow']
+  },
+  {
     slug: 'from-local-package-to-aur',
     title: 'Paket lokal belum berarti sudah terbit di AUR',
     date: '2026-12-20',
