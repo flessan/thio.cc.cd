@@ -36,8 +36,8 @@ jobs:
             --arg footer "GitHub Actions • $AUTHOR_NAME" \
             --arg timestamp "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             '{
-              username: "flessan",
-              avatar_url: "https://avatars.githubusercontent.com/u/132740827?v=4",
+              username: "LOG | thio.cc.cd",
+              avatar_url: "https://cdn.dribbble.com/userupload/25736433/file/original-eef4c88dd2492ad3d1b661005c6a6058.jpg",
               embeds: [{
                 author: {
                   name: $author_name,
