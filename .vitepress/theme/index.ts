@@ -34,6 +34,7 @@ import YouTubeVideo from './components/YouTubeVideo.vue'
 import LanyardActivity from './components/LanyardActivity.vue'
 import Kerja from './components/Kerja.vue'
 import KerjaLaunch from './components/KerjaLaunch.vue'
+import Catur from './components/Catur.vue'
 
 function openSearch() {
   const btn = document.querySelector<HTMLElement>('.VPNavBarSearch button')
@@ -165,6 +166,7 @@ export default {
     app.component('LanyardActivity', LanyardActivity)
     app.component('Kerja', Kerja)
     app.component('KerjaLaunch', KerjaLaunch)
+    app.component('Catur', Catur)
     app.component('HomeHero', HomeHero)
 
     // click any content image to view it full-size
