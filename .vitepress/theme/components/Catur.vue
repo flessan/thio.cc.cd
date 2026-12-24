@@ -60,17 +60,17 @@ function actionLabel(platform: Platform): string {
       </div>
 
       <div class="catur-hero-main">
-        <div>
-          <h1>Chess, in one place.</h1>
+        <div class="catur-intro">
+          <h1>Find your next game.</h1>
           <p>
-            A personal index of places to play, practice, study, and follow the chess world.
+            A little corner for the places where I play, learn, explore, and follow chess.
           </p>
         </div>
 
         <div class="catur-stats" aria-label="Directory size">
           <div>
             <strong>{{ directory.platforms.length }}</strong>
-            <span>services</span>
+            <span>active services</span>
           </div>
           <div>
             <strong>{{ directory.categories.length }}</strong>
@@ -89,7 +89,7 @@ function actionLabel(platform: Platform): string {
         <input
           v-model="query"
           type="search"
-          placeholder="Find a platform, feature, or category..."
+          placeholder="Search platforms, features, or categories..."
           autocomplete="off"
           aria-label="Search chess services"
         />
@@ -122,48 +122,43 @@ function actionLabel(platform: Platform): string {
     <section class="catur-results" aria-live="polite">
       <div class="catur-results-heading">
         <span>{{ visiblePlatforms.length }} {{ visiblePlatforms.length === 1 ? 'service' : 'services' }}</span>
-        <span>Personal profile link takes priority when configured</span>
+        <span>Choose a service to open its website or your saved profile.</span>
       </div>
 
-      <div v-if="visiblePlatforms.length" class="catur-list">
-        <article v-for="platform in visiblePlatforms" :key="platform.id" class="catur-row">
-          <div class="catur-mark" aria-hidden="true">{{ initials(platform.name) }}</div>
+      <div v-if="visiblePlatforms.length" class="catur-grid">
+        <a
+          v-for="platform in visiblePlatforms"
+          :key="platform.id"
+          class="catur-card"
+          :href="destination(platform)"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="actionLabel(platform) + ': ' + platform.name"
+        >
+          <div class="catur-logo-placeholder" aria-hidden="true">
+            <span class="catur-logo-inner"></span>
+          </div>
 
-          <div class="catur-main">
-            <div class="catur-title-line">
+          <div class="catur-card-body">
+            <div class="catur-card-heading">
               <h2>{{ platform.name }}</h2>
-              <span v-if="platform.my_profile_url" class="catur-profile-set">PROFILE SET</span>
+              <span v-if="platform.my_profile_url" class="catur-profile-set">YOURS</span>
             </div>
 
-            <p class="catur-features">{{ platform.features.slice(0, 5).join(' · ') }}</p>
+            <p class="catur-features">{{ platform.features.slice(0, 4).join(' · ') }}</p>
             <p class="catur-notes">{{ platform.notes }}</p>
 
-            <div class="catur-tags">
-              <span v-for="id in platform.category.slice(0, 3)" :key="id">
-                {{ categoryLabel(id) }}
-              </span>
-              <span v-if="platform.category.length > 3" class="catur-more-tags">
-                +{{ platform.category.length - 3 }}
+            <div class="catur-card-bottom">
+              <span class="catur-kind">{{ categoryLabel(platform.category[0]) }}</span>
+              <span class="catur-visit">
+                {{ actionLabel(platform) }}
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
               </span>
             </div>
           </div>
-
-          <div class="catur-side">
-            <span class="catur-account">{{ platform.account }}</span>
-            <a
-              class="catur-visit"
-              :href="destination(platform)"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-label="actionLabel(platform) + ': ' + platform.name"
-            >
-              {{ actionLabel(platform) }}
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M8 7h9v9" />
-              </svg>
-            </a>
-          </div>
-        </article>
+        </a>
       </div>
 
       <div v-else class="catur-empty">
@@ -175,9 +170,21 @@ function actionLabel(platform: Platform): string {
 
     <footer class="catur-footer">
       <p>
-        To add your account destination, edit <code>my_profile_url</code> for that service in
-        <code>data/chess-directory.json</code>. Until then, its link opens the service homepage.
+        Personal links are managed in <code>data/chess-directory.json</code>.
+        Fill in <code>my_profile_url</code> to make a card open your own account.
       </p>
+
+      <details v-if="directory.unavailable_services?.length" class="catur-unavailable">
+        <summary>
+          {{ directory.unavailable_services.length }}
+          temporarily unavailable
+        </summary>
+        <div v-for="item in directory.unavailable_services" :key="item.id" class="catur-unavailable-item">
+          <a :href="item.url" target="_blank" rel="noopener noreferrer">{{ item.name }}</a>
+          <span>HTTP {{ item.observed_http_status }} · checked {{ item.last_checked }}</span>
+          <p>{{ item.notes }}</p>
+        </div>
+      </details>
 
       <p v-if="directory.historical_or_merged.length" class="catur-history">
         No longer listed as active:
@@ -192,14 +199,14 @@ function actionLabel(platform: Platform): string {
 
 <style scoped>
 .catur-directory {
-  width: min(100%, 920px);
+  width: min(100%, 1200px);
   margin: 0 auto;
-  padding: clamp(1.25rem, 4vw, 2.6rem) clamp(1rem, 3vw, 1.6rem) 4rem;
+  padding: clamp(1.25rem, 4vw, 2.8rem) clamp(1rem, 3vw, 1.8rem) 4rem;
   color: var(--md-on-surface);
 }
 
 .catur-hero {
-  padding: 0 0 1.7rem;
+  padding: 0 0 1.8rem;
   border-bottom: 1px solid var(--md-outline-variant);
 }
 
@@ -231,20 +238,24 @@ function actionLabel(platform: Platform): string {
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
-  margin-top: 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.catur-intro {
+  min-width: 0;
 }
 
 .catur-hero h1 {
   margin: 0;
   color: var(--md-on-surface);
-  font-size: clamp(2.35rem, 6vw, 4rem);
-  font-weight: 600;
-  letter-spacing: -0.065em;
-  line-height: 1.04;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 650;
+  letter-spacing: -0.07em;
+  line-height: 1.02;
 }
 
 .catur-hero p {
-  max-width: 46rem;
+  max-width: 42rem;
   margin: 0.85rem 0 0;
   color: var(--md-on-surface-variant);
   font-size: 0.98rem;
@@ -254,8 +265,8 @@ function actionLabel(platform: Platform): string {
 .catur-stats {
   display: flex;
   flex: none;
-  gap: 1.4rem;
-  padding-bottom: 0.15rem;
+  gap: 1.5rem;
+  padding-bottom: 0.18rem;
 }
 
 .catur-stats div {
@@ -264,9 +275,10 @@ function actionLabel(platform: Platform): string {
 }
 
 .catur-stats strong {
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.55rem;
+  font-weight: 650;
   letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
 }
 
 .catur-stats span {
@@ -275,15 +287,15 @@ function actionLabel(platform: Platform): string {
 }
 
 .catur-controls {
-  padding: 1.2rem 0 0.6rem;
+  padding: 1.35rem 0 0.65rem;
 }
 
 .catur-search {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 52px;
-  padding: 0 0.9rem;
+  min-height: 54px;
+  padding: 0 1rem;
   border: 1px solid var(--md-outline-variant);
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-low);
@@ -316,7 +328,7 @@ function actionLabel(platform: Platform): string {
   background: transparent;
   color: var(--md-on-surface);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   box-shadow: none;
 }
 
@@ -342,9 +354,9 @@ function actionLabel(platform: Platform): string {
 
 .catur-filters {
   display: flex;
-  gap: 0.45rem;
+  gap: 0.48rem;
   overflow-x: auto;
-  padding: 0.9rem 0 0.4rem;
+  padding: 0.9rem 0 0.45rem;
   scrollbar-width: thin;
   scrollbar-color: var(--md-outline-variant) transparent;
 }
@@ -353,9 +365,9 @@ function actionLabel(platform: Platform): string {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 36px;
-  padding: 0.35rem 0.72rem;
+  gap: 0.48rem;
+  min-height: 37px;
+  padding: 0.35rem 0.76rem;
   border: 1px solid var(--md-outline-variant);
   border-radius: var(--md-shape-full);
   background: transparent;
@@ -370,8 +382,8 @@ function actionLabel(platform: Platform): string {
 }
 
 .catur-filters button small {
-  min-width: 1.15rem;
-  padding: 0.05rem 0.18rem;
+  min-width: 1.2rem;
+  padding: 0.05rem 0.2rem;
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);
   color: inherit;
@@ -396,13 +408,13 @@ function actionLabel(platform: Platform): string {
 }
 
 .catur-results {
-  padding-top: 0.9rem;
+  padding-top: 0.85rem;
 }
 
 .catur-results-heading {
-  padding: 0 0.2rem 0.65rem;
-  font-size: 0.63rem;
-  letter-spacing: 0.04em;
+  padding: 0 0.15rem 0.85rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
   text-transform: none;
 }
 
@@ -411,56 +423,104 @@ function actionLabel(platform: Platform): string {
   font-weight: 700;
 }
 
-.catur-list {
-  border-top: 1px solid var(--md-outline-variant);
-}
-
-.catur-row {
+.catur-grid {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) minmax(180px, 240px);
-  align-items: start;
-  gap: 0.95rem;
-  padding: 1.05rem 0.65rem;
-  border-bottom: 1px solid var(--md-outline-variant);
-  border-radius: 0;
-  transition: background-color var(--md-duration-short) var(--md-ease-standard);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 1rem;
 }
 
-.catur-row:hover {
-  background: var(--md-surface-container-low);
-}
-
-.catur-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  place-items: center;
-  border-radius: 13px;
-  background: var(--md-secondary-container);
-  color: var(--md-on-secondary-container);
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-}
-
-.catur-main {
-  min-width: 0;
-}
-
-.catur-title-line {
+.catur-card {
   display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: 24px;
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  text-decoration: none;
+  transition:
+    border-color var(--md-duration-short) var(--md-ease-standard),
+    background-color var(--md-duration-short) var(--md-ease-standard),
+    box-shadow var(--md-duration-medium) var(--md-ease-standard),
+    transform var(--md-duration-medium) var(--md-ease-spring);
+}
+
+.catur-card:hover {
+  border-color: color-mix(in srgb, var(--md-primary) 38%, var(--md-outline-variant));
+  background: var(--md-surface-container);
+  box-shadow: var(--md-elevation-2);
+  color: var(--md-on-surface);
+  text-decoration: none;
+  transform: translateY(-3px);
+}
+
+.catur-card:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+.catur-logo-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container-high);
+}
+
+.catur-logo-inner {
+  display: block;
+  width: 84%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid color-mix(in srgb, var(--md-on-surface-variant) 12%, transparent);
+  border-radius: 21%;
+  background: var(--md-surface-container-highest);
+  transform: scale(1);
+  transform-origin: 50% 60%;
+}
+
+.catur-card:hover .catur-logo-inner,
+.catur-card:focus-visible .catur-logo-inner {
+  animation: catur-logo-wiggle 640ms var(--md-ease-spring) both;
+}
+
+@keyframes catur-logo-wiggle {
+  0% { transform: rotate(0deg) scale(1); }
+  18% { transform: rotate(-7deg) scale(1.13); }
+  38% { transform: rotate(6deg) scale(1.18); }
+  58% { transform: rotate(-4deg) scale(1.16); }
+  76% { transform: rotate(2deg) scale(1.12); }
+  100% { transform: rotate(0deg) scale(1.14); }
+}
+
+.catur-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 1rem 1rem 0.95rem;
+}
+
+.catur-card-heading {
+  display: flex;
+  width: 100%;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
 
-.catur-title-line h2 {
+.catur-card-heading h2 {
+  min-width: 0;
   margin: 0;
   color: var(--md-on-surface);
   font-size: 0.98rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 680;
+  letter-spacing: -0.025em;
   line-height: 1.35;
 }
 
@@ -470,81 +530,66 @@ function actionLabel(platform: Platform): string {
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
   font-family: var(--vp-font-family-mono);
-  font-size: 0.56rem;
-  font-weight: 700;
+  font-size: 0.55rem;
+  font-weight: 750;
   letter-spacing: 0.06em;
 }
 
 .catur-features {
-  margin: 0.2rem 0 0;
+  display: -webkit-box;
+  overflow: hidden;
+  width: 100%;
+  margin: 0.42rem 0 0;
   color: var(--md-primary);
-  font-size: 0.74rem;
-  line-height: 1.55;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .catur-notes {
-  margin: 0.28rem 0 0;
+  display: -webkit-box;
+  overflow: hidden;
+  width: 100%;
+  margin: 0.4rem 0 0;
   color: var(--md-on-surface-variant);
-  font-size: 0.73rem;
-  line-height: 1.5;
+  font-size: 0.72rem;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
-.catur-tags {
+.catur-card-bottom {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.32rem;
-  margin-top: 0.48rem;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
 }
 
-.catur-tags span {
-  padding: 0.12rem 0.42rem;
+.catur-kind {
+  overflow: hidden;
+  max-width: 55%;
+  padding: 0.18rem 0.52rem;
   border-radius: var(--md-shape-full);
   background: var(--md-surface-container-high);
   color: var(--md-on-surface-variant);
   font-size: 0.62rem;
-  line-height: 1.45;
-}
-
-.catur-tags .catur-more-tags {
-  background: transparent;
-  color: var(--md-on-surface-variant);
-}
-
-.catur-side {
-  display: grid;
-  justify-items: end;
-  gap: 0.55rem;
-  min-width: 0;
-}
-
-.catur-account {
-  color: var(--md-on-surface-variant);
-  font-size: 0.65rem;
-  line-height: 1.45;
-  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .catur-visit {
   display: inline-flex;
+  flex: none;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.42rem 0.68rem;
-  border-radius: var(--md-shape-full);
-  background: var(--md-surface-container-high);
-  color: var(--md-on-surface);
-  font-size: 0.72rem;
-  font-weight: 650;
-  text-decoration: none;
+  gap: 0.28rem;
+  color: var(--md-primary);
+  font-size: 0.71rem;
+  font-weight: 700;
   white-space: nowrap;
-  transition:
-    background-color var(--md-duration-short) var(--md-ease-standard),
-    color var(--md-duration-short) var(--md-ease-standard);
-}
-
-.catur-visit:hover {
-  background: var(--md-primary-container);
-  color: var(--md-on-primary-container);
-  text-decoration: none;
 }
 
 .catur-visit svg {
@@ -554,7 +599,11 @@ function actionLabel(platform: Platform): string {
   stroke: currentColor;
   stroke-width: 1.8;
   stroke-linecap: round;
-  stroke-linejoin: round;
+  transition: transform var(--md-duration-short) var(--md-ease-standard);
+}
+
+.catur-card:hover .catur-visit svg {
+  transform: translate(2px, -2px);
 }
 
 .catur-empty {
@@ -589,8 +638,8 @@ function actionLabel(platform: Platform): string {
 
 .catur-footer {
   display: grid;
-  gap: 0.35rem;
-  padding: 1.1rem 0.2rem 0;
+  gap: 0.65rem;
+  padding: 1.25rem 0.15rem 0;
   color: var(--md-on-surface-variant);
   font-size: 0.72rem;
   line-height: 1.6;
@@ -605,6 +654,39 @@ function actionLabel(platform: Platform): string {
   font-size: 0.68rem;
 }
 
+.catur-unavailable {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low);
+}
+
+.catur-unavailable summary {
+  color: var(--md-on-surface-variant);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.catur-unavailable-item {
+  padding-top: 0.8rem;
+}
+
+.catur-unavailable-item a {
+  color: var(--md-primary);
+  font-weight: 700;
+}
+
+.catur-unavailable-item span {
+  margin-left: 0.55rem;
+  color: var(--md-on-surface-variant);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.63rem;
+}
+
+.catur-unavailable-item p {
+  margin: 0.3rem 0 0;
+}
+
 .catur-history {
   opacity: 0.8;
 }
@@ -615,7 +697,13 @@ function actionLabel(platform: Platform): string {
   text-underline-offset: 0.15em;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
+  .catur-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
   .catur-hero-main {
     align-items: flex-start;
     flex-direction: column;
@@ -626,55 +714,70 @@ function actionLabel(platform: Platform): string {
     gap: 1.2rem;
   }
 
-  .catur-row {
-    grid-template-columns: 38px minmax(0, 1fr);
-    gap: 0.65rem;
-    padding: 0.95rem 0.25rem;
+  .catur-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
   }
 
-  .catur-mark {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    font-size: 0.7rem;
-  }
-
-  .catur-side {
-    grid-column: 2;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    justify-items: start;
-    gap: 0.65rem;
-  }
-
-  .catur-account {
-    text-align: left;
-  }
-
-  .catur-results-heading span:last-child {
-    display: none;
+  .catur-card-body {
+    padding: 0.85rem 0.85rem 0.9rem;
   }
 }
 
-@media (max-width: 420px) {
-  .catur-eyebrow {
+@media (max-width: 460px) {
+  .catur-eyebrow,
+  .catur-results-heading {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.25rem;
   }
 
-  .catur-side {
+  .catur-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .catur-card-body {
+    padding: 0.72rem;
+  }
+
+  .catur-card-heading h2 {
+    font-size: 0.9rem;
+  }
+
+  .catur-features,
+  .catur-notes {
+    font-size: 0.67rem;
+  }
+
+  .catur-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .catur-grid {
     grid-template-columns: 1fr;
-    gap: 0.45rem;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .catur-search,
   .catur-filters button,
-  .catur-row,
-  .catur-visit {
+  .catur-card,
+  .catur-visit svg {
     transition: none;
+  }
+
+  .catur-card:hover {
+    transform: none;
+  }
+
+  .catur-card:hover .catur-logo-inner,
+  .catur-card:focus-visible .catur-logo-inner {
+    animation: none;
   }
 }
 </style>
