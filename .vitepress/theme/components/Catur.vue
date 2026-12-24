@@ -7,8 +7,6 @@ type Platform = (typeof directory.platforms)[number]
 const query = ref('')
 const activeCategory = ref('all')
 
-const categoryLabels = new Map(directory.categories.map((category) => [category.id, category.label]))
-
 const filters = computed(() => [
   { id: 'all', label: 'All services', count: directory.platforms.length },
   ...directory.categories.map((category) => ({
@@ -31,7 +29,7 @@ const visiblePlatforms = computed(() => {
       platform.account,
       platform.notes,
       ...platform.features,
-      ...platform.category.map((id) => categoryLabels.get(id) ?? id)
+      ...platform.category.map((id) => categoryLabel(id))
     ]
       .join(' ')
       .toLocaleLowerCase()
@@ -41,7 +39,7 @@ const visiblePlatforms = computed(() => {
 })
 
 function categoryLabel(id: string): string {
-  return categoryLabels.get(id) ?? id
+  return directory.categories.find((category) => category.id === id)?.label ?? id
 }
 
 function initials(name: string): string {
@@ -110,7 +108,6 @@ function actionLabel(platform: Platform): string {
         >
           Clear
         </button>
-        <kbd> / </kbd>
       </label>
 
       <nav class="catur-filters" aria-label="Chess service categories">
@@ -347,18 +344,6 @@ function actionLabel(platform: Platform): string {
   color: var(--md-primary);
   font-size: 0.75rem;
   cursor: pointer;
-}
-
-.catur-search kbd {
-  flex: none;
-  min-width: 1.7rem;
-  padding: 0.15rem 0.35rem;
-  border: 1px solid var(--md-outline-variant);
-  border-radius: 5px;
-  color: var(--md-on-surface-variant);
-  font-family: var(--vp-font-family-mono);
-  font-size: 0.7rem;
-  text-align: center;
 }
 
 .catur-filters {
