@@ -1,1 +1,898 @@
-{"schema_version":1,"last_verified":"2026-12-24","description":"Curated directory of online chess services with account, login, player, training, or community features. my_profile_url is intentionally empty for manual customization.","categories":[{"id":"play","label":"Play online"},{"id":"correspondence","label":"Correspondence chess"},{"id":"variants","label":"Chess variants"},{"id":"training","label":"Learning and training"},{"id":"analysis","label":"Analysis and databases"},{"id":"tournaments","label":"Tournaments and events"},{"id":"books","label":"Books and study libraries"},{"id":"community","label":"Community and clubs"},{"id":"databases","label":"Game databases"}],"platforms":[{"id":"chess-com","name":"Chess.com","url":"https://www.chess.com/","category":["play","training","analysis","tournaments"],"account":"Free account; premium subscription optional","features":["Live chess","Daily chess","Puzzles","Lessons","Bots","Tournaments","Clubs","Game review"],"profile_url_template":"https://www.chess.com/member/{username}","my_profile_url":"","status":"active","notes":"Large general-purpose chess platform. Account required for a persistent rated profile and full social features."},{"id":"lichess","name":"Lichess","url":"https://lichess.org/","category":["play","correspondence","variants","training","analysis","tournaments"],"account":"Free account; core service is free and open source","features":["Real-time chess","Correspondence","Variants","Puzzles","Studies","Opening explorer","Analysis","Teams","Tournaments"],"profile_url_template":"https://lichess.org/@/{username}","my_profile_url":"","status":"active","notes":"Public player profiles and extensive public APIs."},{"id":"world-chess","name":"World Chess","url":"https://worldchess.com/","category":["play","training","tournaments"],"account":"Free account; paid options may be available","features":["Rated online games","Online Elo","Tournaments","Friends","Direct challenges","AI and coaching"],"profile_url_template":"https://worldchess.com/@{username}","my_profile_url":"","status":"active","notes":"Current World Chess service. Username-based public profile URLs were introduced in December 2026. Verify any FIDE-rating or title claims separately before describing them."},{"id":"playchess","name":"Playchess (ChessBase Play)","url":"https://play.chessbase.com/en/","category":["play","analysis","tournaments"],"account":"Free ChessBase account; premium ChessBase account optional","features":["Rated live games","Blitz","Slow games","Beginner games","Fritz bots","Tournaments","Live broadcasts","Cloud game storage"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Playchess is hosted at play.chessbase.com; chessbase.com is the wider ChessBase ecosystem."},{"id":"icc-chessclub","name":"ICC Chessclub (Internet Chess Club)","url":"https://www.chessclub.com/","category":["play","training","analysis","tournaments"],"account":"Free and paid membership options","features":["Live chess","Bot opponents","Puzzles","Game analysis","Leaderboards","Live games","Lessons and videos"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"The modern Chessclub service relaunched in 2024; do not confuse it with old screenshots of the legacy ICC client."},{"id":"fics","name":"FICS (Free Internet Chess Server)","url":"https://www.freechess.org/","category":["play","variants","tournaments"],"account":"Free account","features":["Live chess","Chess variants","Ratings","Tournaments","Game archives","Teaching ladder","Client connections"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Classic Internet Chess Server. Can be accessed using compatible chess clients as well as its web interface."},{"id":"chess-net","name":"Chess.net","url":"https://chess.net/","category":["play","community"],"account":"Free account","features":["Online chess","Player accounts","Community play"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"The service has a registration and sign-in flow. Check current community activity before featuring it prominently."},{"id":"chesstempo","name":"Chess Tempo","url":"https://chesstempo.com/","category":["play","training","analysis"],"account":"Free account; premium options available","features":["Live chess","Correspondence chess","Rated games","Tactics","Opening trainer","Endgame training","Game history","Analysis"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"More than a tactics trainer: it also offers online play and account-based game history."},{"id":"playok","name":"PlayOK","url":"https://www.playok.com/en/chess/","category":["play","variants"],"account":"Free account; guest play also available","features":["Live chess","Game rooms","Rankings","Statistics","Player profiles","Contacts","Private messages","Game records"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A multi-game portal with chess, shogi, xiangqi, go and other board games."},{"id":"flyordie-chess","name":"FlyOrDie Chess","url":"https://www.flyordie.com/chess","category":["play","variants","tournaments"],"account":"Account optional for guest play; account unlocks profile features","features":["Live multiplayer","Rapid","Blitz","Bullet","Freestyle","Pawn7","Ratings","Statistics","Chat","Tournaments"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Guest play is possible; sign in for ratings, saved progress, chat and personalized settings."},{"id":"sparkchess","name":"SparkChess","url":"https://www.sparkchess.com/","category":["play","training","analysis","correspondence"],"account":"Account optional for guest play; free and premium accounts available","features":["Multiplayer chess","Computer opponents","Offline challenges","Puzzles","Opening practice","Game replay","PGN import and export","Cloud game history"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"The site supports guest play; a registered account stores games and enables additional multiplayer features."},{"id":"chessiverse","name":"Chessiverse","url":"https://chessiverse.com/","category":["play","training"],"account":"Account optional for trying bots; free and premium account options","features":["Human-like chess bots","AI coach","Puzzles","Courses","Tournaments","Game review","Build a bot from public games"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Focused on playing against a large collection of human-style bots rather than a traditional human matchmaking server."},{"id":"evochess","name":"EvoChess","url":"https://www.evochess.com/","category":["play","correspondence","variants"],"account":"Account required for persistent player profile and games; free to play","features":["Live chess","Correspondence chess","33 chess variants","Separate variant ratings","Challenges","Game archives"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Supports standard chess and a broad set of variants in both live and correspondence formats."},{"id":"rustypawn","name":"RustyPawn","url":"https://rustypawn.com/","category":["play","tournaments","community"],"account":"Account required to play and use player features","features":["Rated games","Unrated games","Open challenges","Arena tournaments","Matches","Forum","Player rankings"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A lightweight free chess server; public pages show top players, games and forum activity."},{"id":"chesskid","name":"ChessKid","url":"https://www.chesskid.com/","category":["play","training","tournaments"],"account":"Kid or adult account; account type affects permissions","features":["Fast chess","Slow chess","Bots","Puzzles","Lessons","Clubs","Tournaments","Parent and coach tools"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Designed for children and schools. Kid and adult accounts have distinct safety and interaction permissions."},{"id":"tornelo","name":"Tornelo","url":"https://tornelo.com/","category":["play","tournaments"],"account":"Free player account; event-specific registration may be required","features":["Online tournament games","Hybrid events","Event registration","Pairings","Ratings","Player profiles","Team events"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Primarily an event and tournament platform rather than an always-open public matchmaking lobby."},{"id":"red-hot-pawn","name":"Red Hot Pawn","url":"https://www.redhotpawn.com/","category":["correspondence","community","tournaments"],"account":"Free account; optional paid membership","features":["Daily chess","Correspondence games","Clans","Teams","Tournaments","Ladders","Forums","Private messages","Game analysis"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Long-running correspondence chess community with web and mobile apps."},{"id":"gameknot","name":"GameKnot","url":"https://gameknot.com/","category":["play","correspondence","training","community","tournaments"],"account":"Free account; premium options available","features":["Correspondence chess","Real-time chess","Chess puzzles","Ladders","Leagues","Teams","Clubs","Game database","Annotated games"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Supports both turn-based and real-time games."},{"id":"chessworld","name":"ChessWorld.net","url":"https://www.chessworld.net/","category":["correspondence","community","training","tournaments"],"account":"Free account; premium membership available","features":["Daily chess","Correspondence games","Clubs","Tournaments","Player profiles","Chat","Training content"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Focused on relaxed turn-based games played over hours or days."},{"id":"itsyourturn","name":"ItsYourTurn.com","url":"https://www.itsyourturn.com/","category":["correspondence","variants","community","tournaments"],"account":"Free account; optional paid membership","features":["Turn-based chess","Many other board games","Tournaments","Ladders","Private messages","Invites","Game archives"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Multi-game correspondence community; chess is one of many supported games."},{"id":"queen-alice","name":"Queen Alice","url":"https://queenalice.com/","category":["correspondence","community"],"account":"Free account","features":["Correspondence chess","Open games","Player challenges","Email move notifications","Community"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A correspondence-only community; players can leave games for long periods between moves."},{"id":"remotechess","name":"remoteChess","url":"https://www.remotechess.com/","category":["play","correspondence","variants","tournaments","analysis"],"account":"Free account with limits; paid memberships and licenses available","features":["Correspondence chess","Live chess","Chess960","Tournaments","Team competitions","Game analysis","PGN storage","Email notifications","Desktop client"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"The service has a free-player tier and paid options. Its own website reported active service updates in December 2026."},{"id":"chess-on-the-web","name":"Chess On The Web","url":"https://www.chessontheweb.com/chess/home","category":["correspondence","community"],"account":"Free account","features":["Correspondence chess","Player registration","Email move notifications","Forums","Game links"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A browser-based correspondence server with email verification and notifications."},{"id":"chess-mail","name":"Chess-Mail","url":"https://www.chess-mail.com/","category":["correspondence","tournaments"],"account":"Free account","features":["Correspondence chess","Email move notifications","Level tournaments","Game tracking"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A correspondence chess server; check current activity and registration availability before highlighting."},{"id":"chessable","name":"Chessable","url":"https://www.chessable.com/","category":["training","books"],"account":"Free account; paid courses and memberships available","features":["Opening courses","Spaced repetition","Video courses","Study progress","Chess books and repertoires"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A learning platform, not a live chess server."},{"id":"aimchess","name":"Aimchess","url":"https://aimchess.com/","category":["training","analysis"],"account":"Free and premium plans","features":["Personalized game analytics","Training plans","Tactics","Endgame training","Opening performance","Chess.com and Lichess imports"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Connects supported chess accounts to analyze patterns across games."},{"id":"decodechess","name":"DecodeChess","url":"https://decodechess.com/","category":["training","analysis"],"account":"Free account; paid plans available","features":["Explainable engine analysis","Game decoding","Position explanations","Play against computer","PGN and FEN import","Saved analysis history"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"An analysis and coaching tool rather than a human matchmaking service."},{"id":"chessify","name":"Chessify","url":"https://chessify.me/","category":["training","analysis","databases"],"account":"Free account; paid cloud services available","features":["Cloud engine analysis","Stockfish","Leela Chess Zero","Game database","Position analysis"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Cloud analysis and database tools."},{"id":"chessvia","name":"Chessvia","url":"https://www.chessvia.ai/","category":["training","analysis"],"account":"Account availability and exact requirements should be checked during setup","features":["AI chess coach","Position analysis","PGN analysis","Chess.com and Lichess account connections","Training guidance"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"AI coaching and analysis service. Do not assume it has a public player-profile URL."},{"id":"chessreps","name":"Chessreps","url":"https://www.chessreps.com/","category":["training"],"account":"Account optional to start; subscription required for full course access","features":["Opening repertoire training","Spaced repetition","Titled-player courses","Progress sync"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Users can start a course without an account; account/profile URL is not necessary for basic access."},{"id":"chesspuzzle-net","name":"ChessPuzzle.net","url":"https://chesspuzzle.net/","category":["training"],"account":"Free account; premium Academy options available","features":["Rated puzzles","Puzzle Academy","Personalized training","Coach and club tools"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Registration is available for personalized puzzle training and progress."},{"id":"chessigma","name":"Chessigma","url":"https://www.chessigma.com/","category":["analysis","training"],"account":"Account optional; much of the analyzer works without signup","features":["Chess.com game import","Lichess game import","PGN analysis","Stockfish review","Move grades","Saved usernames and puzzles"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Primarily a game-analysis tool. It is not a live chess server; its analyzer can be used without an account."},{"id":"chessdojo","name":"ChessDojo","url":"https://www.chessdojo.club/","category":["training","community"],"account":"Account required; eligibility may require an existing rating","features":["Structured training program","Training cohorts","Progress tracking","Live classes","Community"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A structured training community rather than a general online-play server."},{"id":"365chess","name":"365Chess","url":"https://www.365chess.com/","category":["analysis","databases","training"],"account":"Free account; supporter membership available","features":["Millions of master games","Opening explorer","Game search","Position search","Analysis board","Puzzles","Saved games and searches"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Database and study platform, not a live multiplayer server."},{"id":"chessbase-account","name":"ChessBase Account","url":"https://account.chessbase.com/","category":["analysis","databases","training","books"],"account":"Free account; premium account available","features":["Playchess access","Live database","Player database","Training apps","Video lessons","Tactics","Opening tools"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"A unified account for multiple ChessBase web services; overlaps with the separate Playchess listing."},{"id":"forward-chess","name":"Forward Chess","url":"https://forwardchess.com/","category":["books","training"],"account":"Account required to access purchased/synced library","features":["Interactive chess ebooks","Digital chess books","Move-through board","Stockfish analysis","Cross-device library sync"],"profile_url_template":"","my_profile_url":"","status":"active","notes":"Chess-book reader and study library, not an online playing server."}],"historical_or_merged":[{"id":"chess24","name":"chess24","url":"https://www.chess.com/","status":"merged into Chess.com","notes":"Do not list as a separate active destination; its service and brand were folded into Chess.com."}]}
+{
+  "schema_version": 1,
+  "last_verified": "2026-12-24",
+  "description": "Curated directory of online chess services with account, login, player, training, or community features. my_profile_url is intentionally empty for manual customization.",
+  "categories": [
+    {
+      "id": "play",
+      "label": "Play online"
+    },
+    {
+      "id": "correspondence",
+      "label": "Correspondence chess"
+    },
+    {
+      "id": "variants",
+      "label": "Chess variants"
+    },
+    {
+      "id": "training",
+      "label": "Learning and training"
+    },
+    {
+      "id": "analysis",
+      "label": "Analysis and databases"
+    },
+    {
+      "id": "tournaments",
+      "label": "Tournaments and events"
+    },
+    {
+      "id": "books",
+      "label": "Books and study libraries"
+    },
+    {
+      "id": "community",
+      "label": "Community and clubs"
+    },
+    {
+      "id": "databases",
+      "label": "Game databases"
+    }
+  ],
+  "platforms": [
+    {
+      "id": "chess-com",
+      "name": "Chess.com",
+      "url": "https://www.chess.com/",
+      "category": [
+        "play",
+        "training",
+        "analysis",
+        "tournaments"
+      ],
+      "account": "Free account; premium subscription optional",
+      "features": [
+        "Live chess",
+        "Daily chess",
+        "Puzzles",
+        "Lessons",
+        "Bots",
+        "Tournaments",
+        "Clubs",
+        "Game review"
+      ],
+      "profile_url_template": "https://www.chess.com/member/{username}",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Large general-purpose chess platform. Account required for a persistent rated profile and full social features."
+    },
+    {
+      "id": "lichess",
+      "name": "Lichess",
+      "url": "https://lichess.org/",
+      "category": [
+        "play",
+        "correspondence",
+        "variants",
+        "training",
+        "analysis",
+        "tournaments"
+      ],
+      "account": "Free account; core service is free and open source",
+      "features": [
+        "Real-time chess",
+        "Correspondence",
+        "Variants",
+        "Puzzles",
+        "Studies",
+        "Opening explorer",
+        "Analysis",
+        "Teams",
+        "Tournaments"
+      ],
+      "profile_url_template": "https://lichess.org/@/{username}",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Public player profiles and extensive public APIs."
+    },
+    {
+      "id": "world-chess",
+      "name": "World Chess",
+      "url": "https://worldchess.com/",
+      "category": [
+        "play",
+        "training",
+        "tournaments"
+      ],
+      "account": "Free account; paid options may be available",
+      "features": [
+        "Rated online games",
+        "Online Elo",
+        "Tournaments",
+        "Friends",
+        "Direct challenges",
+        "AI and coaching"
+      ],
+      "profile_url_template": "https://worldchess.com/@{username}",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Current World Chess service. Username-based public profile URLs were introduced in December 2026. Verify any FIDE-rating or title claims separately before describing them."
+    },
+    {
+      "id": "playchess",
+      "name": "Playchess (ChessBase Play)",
+      "url": "https://play.chessbase.com/en/",
+      "category": [
+        "play",
+        "analysis",
+        "tournaments"
+      ],
+      "account": "Free ChessBase account; premium ChessBase account optional",
+      "features": [
+        "Rated live games",
+        "Blitz",
+        "Slow games",
+        "Beginner games",
+        "Fritz bots",
+        "Tournaments",
+        "Live broadcasts",
+        "Cloud game storage"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Playchess is hosted at play.chessbase.com; chessbase.com is the wider ChessBase ecosystem."
+    },
+    {
+      "id": "icc-chessclub",
+      "name": "ICC Chessclub (Internet Chess Club)",
+      "url": "https://www.chessclub.com/",
+      "category": [
+        "play",
+        "training",
+        "analysis",
+        "tournaments"
+      ],
+      "account": "Free and paid membership options",
+      "features": [
+        "Live chess",
+        "Bot opponents",
+        "Puzzles",
+        "Game analysis",
+        "Leaderboards",
+        "Live games",
+        "Lessons and videos"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "The modern Chessclub service relaunched in 2024; do not confuse it with old screenshots of the legacy ICC client."
+    },
+    {
+      "id": "fics",
+      "name": "FICS (Free Internet Chess Server)",
+      "url": "https://www.freechess.org/",
+      "category": [
+        "play",
+        "variants",
+        "tournaments"
+      ],
+      "account": "Free account",
+      "features": [
+        "Live chess",
+        "Chess variants",
+        "Ratings",
+        "Tournaments",
+        "Game archives",
+        "Teaching ladder",
+        "Client connections"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Classic Internet Chess Server. Can be accessed using compatible chess clients as well as its web interface."
+    },
+    {
+      "id": "chess-net",
+      "name": "Chess.net",
+      "url": "https://chess.net/",
+      "category": [
+        "play",
+        "community"
+      ],
+      "account": "Free account",
+      "features": [
+        "Online chess",
+        "Player accounts",
+        "Community play"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "The service has a registration and sign-in flow. Check current community activity before featuring it prominently."
+    },
+    {
+      "id": "chesstempo",
+      "name": "Chess Tempo",
+      "url": "https://chesstempo.com/",
+      "category": [
+        "play",
+        "training",
+        "analysis"
+      ],
+      "account": "Free account; premium options available",
+      "features": [
+        "Live chess",
+        "Correspondence chess",
+        "Rated games",
+        "Tactics",
+        "Opening trainer",
+        "Endgame training",
+        "Game history",
+        "Analysis"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "More than a tactics trainer: it also offers online play and account-based game history."
+    },
+    {
+      "id": "playok",
+      "name": "PlayOK",
+      "url": "https://www.playok.com/en/chess/",
+      "category": [
+        "play",
+        "variants"
+      ],
+      "account": "Free account; guest play also available",
+      "features": [
+        "Live chess",
+        "Game rooms",
+        "Rankings",
+        "Statistics",
+        "Player profiles",
+        "Contacts",
+        "Private messages",
+        "Game records"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A multi-game portal with chess, shogi, xiangqi, go and other board games."
+    },
+    {
+      "id": "flyordie-chess",
+      "name": "FlyOrDie Chess",
+      "url": "https://www.flyordie.com/chess",
+      "category": [
+        "play",
+        "variants",
+        "tournaments"
+      ],
+      "account": "Account optional for guest play; account unlocks profile features",
+      "features": [
+        "Live multiplayer",
+        "Rapid",
+        "Blitz",
+        "Bullet",
+        "Freestyle",
+        "Pawn7",
+        "Ratings",
+        "Statistics",
+        "Chat",
+        "Tournaments"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Guest play is possible; sign in for ratings, saved progress, chat and personalized settings."
+    },
+    {
+      "id": "sparkchess",
+      "name": "SparkChess",
+      "url": "https://www.sparkchess.com/",
+      "category": [
+        "play",
+        "training",
+        "analysis",
+        "correspondence"
+      ],
+      "account": "Account optional for guest play; free and premium accounts available",
+      "features": [
+        "Multiplayer chess",
+        "Computer opponents",
+        "Offline challenges",
+        "Puzzles",
+        "Opening practice",
+        "Game replay",
+        "PGN import and export",
+        "Cloud game history"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "The site supports guest play; a registered account stores games and enables additional multiplayer features."
+    },
+    {
+      "id": "chessiverse",
+      "name": "Chessiverse",
+      "url": "https://chessiverse.com/",
+      "category": [
+        "play",
+        "training"
+      ],
+      "account": "Account optional for trying bots; free and premium account options",
+      "features": [
+        "Human-like chess bots",
+        "AI coach",
+        "Puzzles",
+        "Courses",
+        "Tournaments",
+        "Game review",
+        "Build a bot from public games"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Focused on playing against a large collection of human-style bots rather than a traditional human matchmaking server."
+    },
+    {
+      "id": "evochess",
+      "name": "EvoChess",
+      "url": "https://www.evochess.com/",
+      "category": [
+        "play",
+        "correspondence",
+        "variants"
+      ],
+      "account": "Account required for persistent player profile and games; free to play",
+      "features": [
+        "Live chess",
+        "Correspondence chess",
+        "33 chess variants",
+        "Separate variant ratings",
+        "Challenges",
+        "Game archives"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Supports standard chess and a broad set of variants in both live and correspondence formats."
+    },
+    {
+      "id": "rustypawn",
+      "name": "RustyPawn",
+      "url": "https://rustypawn.com/",
+      "category": [
+        "play",
+        "tournaments",
+        "community"
+      ],
+      "account": "Account required to play and use player features",
+      "features": [
+        "Rated games",
+        "Unrated games",
+        "Open challenges",
+        "Arena tournaments",
+        "Matches",
+        "Forum",
+        "Player rankings"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A lightweight free chess server; public pages show top players, games and forum activity."
+    },
+    {
+      "id": "chesskid",
+      "name": "ChessKid",
+      "url": "https://www.chesskid.com/",
+      "category": [
+        "play",
+        "training",
+        "tournaments"
+      ],
+      "account": "Kid or adult account; account type affects permissions",
+      "features": [
+        "Fast chess",
+        "Slow chess",
+        "Bots",
+        "Puzzles",
+        "Lessons",
+        "Clubs",
+        "Tournaments",
+        "Parent and coach tools"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Designed for children and schools. Kid and adult accounts have distinct safety and interaction permissions."
+    },
+    {
+      "id": "tornelo",
+      "name": "Tornelo",
+      "url": "https://tornelo.com/",
+      "category": [
+        "play",
+        "tournaments"
+      ],
+      "account": "Free player account; event-specific registration may be required",
+      "features": [
+        "Online tournament games",
+        "Hybrid events",
+        "Event registration",
+        "Pairings",
+        "Ratings",
+        "Player profiles",
+        "Team events"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Primarily an event and tournament platform rather than an always-open public matchmaking lobby."
+    },
+    {
+      "id": "red-hot-pawn",
+      "name": "Red Hot Pawn",
+      "url": "https://www.redhotpawn.com/",
+      "category": [
+        "correspondence",
+        "community",
+        "tournaments"
+      ],
+      "account": "Free account; optional paid membership",
+      "features": [
+        "Daily chess",
+        "Correspondence games",
+        "Clans",
+        "Teams",
+        "Tournaments",
+        "Ladders",
+        "Forums",
+        "Private messages",
+        "Game analysis"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Long-running correspondence chess community with web and mobile apps."
+    },
+    {
+      "id": "gameknot",
+      "name": "GameKnot",
+      "url": "https://gameknot.com/",
+      "category": [
+        "play",
+        "correspondence",
+        "training",
+        "community",
+        "tournaments"
+      ],
+      "account": "Free account; premium options available",
+      "features": [
+        "Correspondence chess",
+        "Real-time chess",
+        "Chess puzzles",
+        "Ladders",
+        "Leagues",
+        "Teams",
+        "Clubs",
+        "Game database",
+        "Annotated games"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Supports both turn-based and real-time games."
+    },
+    {
+      "id": "chessworld",
+      "name": "ChessWorld.net",
+      "url": "https://www.chessworld.net/",
+      "category": [
+        "correspondence",
+        "community",
+        "training",
+        "tournaments"
+      ],
+      "account": "Free account; premium membership available",
+      "features": [
+        "Daily chess",
+        "Correspondence games",
+        "Clubs",
+        "Tournaments",
+        "Player profiles",
+        "Chat",
+        "Training content"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Focused on relaxed turn-based games played over hours or days."
+    },
+    {
+      "id": "itsyourturn",
+      "name": "ItsYourTurn.com",
+      "url": "https://www.itsyourturn.com/",
+      "category": [
+        "correspondence",
+        "variants",
+        "community",
+        "tournaments"
+      ],
+      "account": "Free account; optional paid membership",
+      "features": [
+        "Turn-based chess",
+        "Many other board games",
+        "Tournaments",
+        "Ladders",
+        "Private messages",
+        "Invites",
+        "Game archives"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Multi-game correspondence community; chess is one of many supported games."
+    },
+    {
+      "id": "queen-alice",
+      "name": "Queen Alice",
+      "url": "https://queenalice.com/",
+      "category": [
+        "correspondence",
+        "community"
+      ],
+      "account": "Free account",
+      "features": [
+        "Correspondence chess",
+        "Open games",
+        "Player challenges",
+        "Email move notifications",
+        "Community"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A correspondence-only community; players can leave games for long periods between moves."
+    },
+    {
+      "id": "remotechess",
+      "name": "remoteChess",
+      "url": "https://www.remotechess.com/",
+      "category": [
+        "play",
+        "correspondence",
+        "variants",
+        "tournaments",
+        "analysis"
+      ],
+      "account": "Free account with limits; paid memberships and licenses available",
+      "features": [
+        "Correspondence chess",
+        "Live chess",
+        "Chess960",
+        "Tournaments",
+        "Team competitions",
+        "Game analysis",
+        "PGN storage",
+        "Email notifications",
+        "Desktop client"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "The service has a free-player tier and paid options. Its own website reported active service updates in December 2026."
+    },
+    {
+      "id": "chess-on-the-web",
+      "name": "Chess On The Web",
+      "url": "https://www.chessontheweb.com/chess/home",
+      "category": [
+        "correspondence",
+        "community"
+      ],
+      "account": "Free account",
+      "features": [
+        "Correspondence chess",
+        "Player registration",
+        "Email move notifications",
+        "Forums",
+        "Game links"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A browser-based correspondence server with email verification and notifications."
+    },
+    {
+      "id": "chess-mail",
+      "name": "Chess-Mail",
+      "url": "https://www.chess-mail.com/",
+      "category": [
+        "correspondence",
+        "tournaments"
+      ],
+      "account": "Free account",
+      "features": [
+        "Correspondence chess",
+        "Email move notifications",
+        "Level tournaments",
+        "Game tracking"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A correspondence chess server; check current activity and registration availability before highlighting."
+    },
+    {
+      "id": "chessable",
+      "name": "Chessable",
+      "url": "https://www.chessable.com/",
+      "category": [
+        "training",
+        "books"
+      ],
+      "account": "Free account; paid courses and memberships available",
+      "features": [
+        "Opening courses",
+        "Spaced repetition",
+        "Video courses",
+        "Study progress",
+        "Chess books and repertoires"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A learning platform, not a live chess server."
+    },
+    {
+      "id": "aimchess",
+      "name": "Aimchess",
+      "url": "https://aimchess.com/",
+      "category": [
+        "training",
+        "analysis"
+      ],
+      "account": "Free and premium plans",
+      "features": [
+        "Personalized game analytics",
+        "Training plans",
+        "Tactics",
+        "Endgame training",
+        "Opening performance",
+        "Chess.com and Lichess imports"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Connects supported chess accounts to analyze patterns across games."
+    },
+    {
+      "id": "decodechess",
+      "name": "DecodeChess",
+      "url": "https://decodechess.com/",
+      "category": [
+        "training",
+        "analysis"
+      ],
+      "account": "Free account; paid plans available",
+      "features": [
+        "Explainable engine analysis",
+        "Game decoding",
+        "Position explanations",
+        "Play against computer",
+        "PGN and FEN import",
+        "Saved analysis history"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "An analysis and coaching tool rather than a human matchmaking service."
+    },
+    {
+      "id": "chessify",
+      "name": "Chessify",
+      "url": "https://chessify.me/",
+      "category": [
+        "training",
+        "analysis",
+        "databases"
+      ],
+      "account": "Free account; paid cloud services available",
+      "features": [
+        "Cloud engine analysis",
+        "Stockfish",
+        "Leela Chess Zero",
+        "Game database",
+        "Position analysis"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Cloud analysis and database tools."
+    },
+    {
+      "id": "chessvia",
+      "name": "Chessvia",
+      "url": "https://www.chessvia.ai/",
+      "category": [
+        "training",
+        "analysis"
+      ],
+      "account": "Account availability and exact requirements should be checked during setup",
+      "features": [
+        "AI chess coach",
+        "Position analysis",
+        "PGN analysis",
+        "Chess.com and Lichess account connections",
+        "Training guidance"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "AI coaching and analysis service. Do not assume it has a public player-profile URL."
+    },
+    {
+      "id": "chessreps",
+      "name": "Chessreps",
+      "url": "https://www.chessreps.com/",
+      "category": [
+        "training"
+      ],
+      "account": "Account optional to start; subscription required for full course access",
+      "features": [
+        "Opening repertoire training",
+        "Spaced repetition",
+        "Titled-player courses",
+        "Progress sync"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Users can start a course without an account; account/profile URL is not necessary for basic access."
+    },
+    {
+      "id": "chesspuzzle-net",
+      "name": "ChessPuzzle.net",
+      "url": "https://chesspuzzle.net/",
+      "category": [
+        "training"
+      ],
+      "account": "Free account; premium Academy options available",
+      "features": [
+        "Rated puzzles",
+        "Puzzle Academy",
+        "Personalized training",
+        "Coach and club tools"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Registration is available for personalized puzzle training and progress."
+    },
+    {
+      "id": "chessigma",
+      "name": "Chessigma",
+      "url": "https://www.chessigma.com/",
+      "category": [
+        "analysis",
+        "training"
+      ],
+      "account": "Account optional; much of the analyzer works without signup",
+      "features": [
+        "Chess.com game import",
+        "Lichess game import",
+        "PGN analysis",
+        "Stockfish review",
+        "Move grades",
+        "Saved usernames and puzzles"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Primarily a game-analysis tool. It is not a live chess server; its analyzer can be used without an account."
+    },
+    {
+      "id": "chessdojo",
+      "name": "ChessDojo",
+      "url": "https://www.chessdojo.club/",
+      "category": [
+        "training",
+        "community"
+      ],
+      "account": "Account required; eligibility may require an existing rating",
+      "features": [
+        "Structured training program",
+        "Training cohorts",
+        "Progress tracking",
+        "Live classes",
+        "Community"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A structured training community rather than a general online-play server."
+    },
+    {
+      "id": "365chess",
+      "name": "365Chess",
+      "url": "https://www.365chess.com/",
+      "category": [
+        "analysis",
+        "databases",
+        "training"
+      ],
+      "account": "Free account; supporter membership available",
+      "features": [
+        "Millions of master games",
+        "Opening explorer",
+        "Game search",
+        "Position search",
+        "Analysis board",
+        "Puzzles",
+        "Saved games and searches"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Database and study platform, not a live multiplayer server."
+    },
+    {
+      "id": "chessbase-account",
+      "name": "ChessBase Account",
+      "url": "https://account.chessbase.com/",
+      "category": [
+        "analysis",
+        "databases",
+        "training",
+        "books"
+      ],
+      "account": "Free account; premium account available",
+      "features": [
+        "Playchess access",
+        "Live database",
+        "Player database",
+        "Training apps",
+        "Video lessons",
+        "Tactics",
+        "Opening tools"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "A unified account for multiple ChessBase web services; overlaps with the separate Playchess listing."
+    },
+    {
+      "id": "forward-chess",
+      "name": "Forward Chess",
+      "url": "https://forwardchess.com/",
+      "category": [
+        "books",
+        "training"
+      ],
+      "account": "Account required to access purchased/synced library",
+      "features": [
+        "Interactive chess ebooks",
+        "Digital chess books",
+        "Move-through board",
+        "Stockfish analysis",
+        "Cross-device library sync"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Chess-book reader and study library, not an online playing server."
+    }
+  ],
+  "historical_or_merged": [
+    {
+      "id": "chess24",
+      "name": "chess24",
+      "url": "https://www.chess.com/",
+      "status": "merged into Chess.com",
+      "notes": "Do not list as a separate active destination; its service and brand were folded into Chess.com."
+    }
+  ]
+}
