@@ -12,6 +12,72 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = ([
   {
+    slug: 'yazi-file-openers-and-exit-codes',
+    title: 'Yazi, tombol buka, dan arti exit code 127',
+    date: '2026-12-11',
+    description: 'Catatan membedakan aturan opener di Yazi, asosiasi MIME Linux, dan perintah yang benar-benar tersedia di PATH saat file dibuka.',
+    category: 'Linux & desktop software',
+    image: 'https://images.unsplash.com/photo-1629654297299-c8506221ca97?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A Linux terminal showing commands',
+    language: 'id',
+    topics: ['Yazi', 'Linux', 'MIME', 'file associations', 'terminal']
+  },
+  {
+    slug: 'template-harus-siap-sebelum-dipakai-ulang',
+    title: 'Template yang belum siap bukan template',
+    date: '2026-12-13',
+    description: 'Tentang memisahkan repository dasar yang reusable dari instance pribadi yang akan dideploy, tanpa mengunci template terlalu cepat.',
+    category: 'Open source & project workflow',
+    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A developer workspace with a laptop and code editor',
+    language: 'id',
+    topics: ['GitHub template', 'Cloudflare Pages', 'deployment', 'open source', 'project structure']
+  },
+  {
+    slug: 'registry-proyek-adalah-peta',
+    title: 'Registry proyek seharusnya menjadi peta, bukan kuburan repository',
+    date: '2026-12-22',
+    description: 'Catatan tentang membuat katalog proyek yang membantu menemukan apa yang sedang dibangun, mana yang aktif, dan ke mana harus melangkah berikutnya.',
+    category: 'Open source & project workflow',
+    image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A network of connected points on a digital map',
+    language: 'id',
+    topics: ['project registry', 'open source', 'documentation', 'project management', 'developer workflow']
+  },
+  {
+    slug: 'from-local-package-to-aur',
+    title: 'Paket lokal belum berarti sudah terbit di AUR',
+    date: '2026-12-20',
+    description: 'Catatan dari proses merapikan rilis aplikasi Linux: membedakan build lokal, PKGBUILD yang dapat direproduksi, dan publikasi paket ke AUR.',
+    category: 'Linux & desktop software',
+    image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A computer screen showing source code in an editor',
+    language: 'id',
+    topics: ['Arch Linux', 'AUR', 'PKGBUILD', 'makepkg', 'release workflow']
+  },
+  {
+    slug: 'alamat-bitcoin-dan-rahasia-wallet',
+    title: 'Alamat penerimaan boleh dibagikan, rahasia dompet jangan',
+    date: '2026-12-21',
+    description: 'Catatan sederhana setelah menyiapkan dompet Bitcoin: memahami alamat publik, private key, seed phrase, dan batas informasi yang aman dibagikan.',
+    category: 'Security & digital ownership',
+    image: 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A close-up of a physical Bitcoin coin',
+    language: 'id',
+    topics: ['Bitcoin', 'Electrum', 'wallet security', 'private key', 'digital ownership']
+  },
+  {
+    slug: 'kita-berdua-dari-prompt-ke-commit',
+    title: 'Kita berdua, dari prompt ke satu commit',
+    date: '2026-12-22',
+    description: 'Catatan kecil tentang proses membangun proyek lewat percakapan dengan asisten AI: ide, koreksi, eksperimen, dan keputusan yang tetap berada di tangan manusia.',
+    category: 'Personal notes',
+    image: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&h=840&q=85',
+    imageAlt: 'A collaborative workspace with people discussing ideas',
+    language: 'id',
+    topics: ['AI collaboration', 'pair programming', 'open source', 'creative process', 'personal notes']
+  },
+  {
     slug: 'minimalist-terminal-task-ux',
     title: 'A terminal task manager should make the next action obvious',
     date: '2026-12-21',
