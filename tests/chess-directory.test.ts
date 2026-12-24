@@ -15,6 +15,14 @@ describe('chess directory', () => {
     }
   })
 
+  it('keeps temporarily unavailable services out of the active directory', () => {
+    expect(directory.platforms.some((platform) => platform.id === 'chess-net')).toBe(false)
+    const chessNet = directory.unavailable_services.find((platform) => platform.id === 'chess-net')
+    expect(chessNet).toBeTruthy()
+    expect(chessNet?.status).toBe('temporarily_unavailable')
+    expect(chessNet?.observed_http_status).toBe(503)
+  })
+
   it('defines every category used by a platform', () => {
     const categoryIds = new Set(directory.categories.map((category) => category.id))
 

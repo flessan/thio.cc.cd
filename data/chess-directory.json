@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "last_verified": "2026-12-24",
-  "description": "Curated directory of online chess services with account, login, player, training, or community features. my_profile_url is intentionally empty for manual customization.",
+  "description": "Curated directory of online chess services with account, login, player, training, or community features. Personal profile URLs are intentionally empty for manual customization. Temporarily unavailable services are tracked separately.",
   "categories": [
     {
       "id": "play",
@@ -192,25 +192,6 @@
       "my_profile_url": "",
       "status": "active",
       "notes": "Classic Internet Chess Server. Can be accessed using compatible chess clients as well as its web interface."
-    },
-    {
-      "id": "chess-net",
-      "name": "Chess.net",
-      "url": "https://chess.net/",
-      "category": [
-        "play",
-        "community"
-      ],
-      "account": "Free account",
-      "features": [
-        "Online chess",
-        "Player accounts",
-        "Community play"
-      ],
-      "profile_url_template": "",
-      "my_profile_url": "",
-      "status": "active",
-      "notes": "The service has a registration and sign-in flow. Check current community activity before featuring it prominently."
     },
     {
       "id": "chesstempo",
@@ -893,6 +874,29 @@
       "url": "https://www.chess.com/",
       "status": "merged into Chess.com",
       "notes": "Do not list as a separate active destination; its service and brand were folded into Chess.com."
+    }
+  ],
+  "unavailable_services": [
+    {
+      "id": "chess-net",
+      "name": "Chess.net",
+      "url": "https://chess.net/",
+      "category": [
+        "play",
+        "community"
+      ],
+      "account": "Free account",
+      "features": [
+        "Online chess",
+        "Player accounts",
+        "Community play"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "temporarily_unavailable",
+      "notes": "An independent uptime check reported HTTP 503 on 2026-12-22, and the same error was reproduced by the site owner on 2026-12-24. This appears to be a server-side availability problem, not proof that the service has permanently closed. Keep it out of the active directory until it responds normally again.",
+      "last_checked": "2026-12-22",
+      "observed_http_status": 503
     }
   ]
 }

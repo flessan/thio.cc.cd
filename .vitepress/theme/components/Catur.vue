@@ -42,12 +42,6 @@ function categoryLabel(id: string): string {
   return directory.categories.find((category) => category.id === id)?.label ?? id
 }
 
-function initials(name: string): string {
-  const words = name.replace(/[^a-zA-Z0-9 ]/g, ' ').trim().split(/\s+/).filter(Boolean)
-  if (!words.length) return 'CH'
-  return (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase()
-}
-
 function destination(platform: Platform): string {
   return platform.my_profile_url.trim() || platform.url
 }
