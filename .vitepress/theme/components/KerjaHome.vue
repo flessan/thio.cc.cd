@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * /kerja — the personal workspace.
+ * /kerja - the personal workspace.
  * Material 3 Expressive: one tonal system with the rest of the site, a pill
  * search bar, filter chips, a command palette and a spring-animated grid.
  */
@@ -1983,7 +1983,7 @@ defineExpose({ focusSearch })
 
 /* ------------------------------------------------------------------ fab */
 
-/* On narrow screens the palette reaches the FAB, so it steps aside — the M3
+/* On narrow screens the palette reaches the FAB, so it steps aside - the M3
    sheet takes over the surface while the palette is open. */
 
 /* ---------------------------------------------------------- transitions */

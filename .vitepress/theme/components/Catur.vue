@@ -49,6 +49,12 @@ function destination(platform: Platform): string {
 function actionLabel(platform: Platform): string {
   return platform.my_profile_url.trim() ? 'My profile' : 'Visit service'
 }
+
+function hideBrokenLogo(event: Event): void {
+  if (event.currentTarget instanceof HTMLImageElement) {
+    event.currentTarget.hidden = true
+  }
+}
 </script>
 
 <template>
@@ -136,13 +142,21 @@ function actionLabel(platform: Platform): string {
           :aria-label="actionLabel(platform) + ': ' + platform.name"
         >
           <div class="catur-logo-placeholder" aria-hidden="true">
-            <span class="catur-logo-inner"></span>
+            <span class="catur-logo-inner">
+              <img
+                :src="platform.logo_url"
+                :alt="''"
+                loading="lazy"
+                decoding="async"
+                @error="hideBrokenLogo"
+              />
+            </span>
           </div>
 
           <div class="catur-card-body">
             <div class="catur-card-heading">
               <h2>{{ platform.name }}</h2>
-              <span v-if="platform.my_profile_url" class="catur-profile-set">YOURS</span>
+              <span v-if="platform.my_profile_url" class="catur-profile-set">Akunku</span>
             </div>
 
             <p class="catur-features">{{ platform.features.slice(0, 4).join(' · ') }}</p>
@@ -171,7 +185,8 @@ function actionLabel(platform: Platform): string {
     <footer class="catur-footer">
       <p>
         Personal links are managed in <code>data/chess-directory.json</code>.
-        Fill in <code>my_profile_url</code> to make a card open your own account.
+        Set <code>logo_url</code> to customize a service logo, and fill in
+        <code>my_profile_url</code> to make a card open your own account.
       </p>
 
       <details v-if="directory.unavailable_services?.length" class="catur-unavailable">
@@ -481,6 +496,14 @@ function actionLabel(platform: Platform): string {
   background: var(--md-surface-container-highest);
   transform: scale(1);
   transform-origin: 50% 60%;
+}
+
+.catur-logo-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  object-fit: contain;
 }
 
 .catur-card:hover .catur-logo-inner,

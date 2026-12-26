@@ -4,7 +4,7 @@
  * This is a plain `new Notification()` integration. It works while the browser
  * is running with the workspace open in a tab, including a background tab. It
  * does **not** work once the browser is fully closed, because there is no
- * service worker push subscription — the UI says so instead of pretending.
+ * service worker push subscription - the UI says so instead of pretending.
  */
 import { ref } from 'vue'
 

@@ -1,5 +1,5 @@
 /**
- * Flessan motion system — powered by anime.js v4.
+ * Flessan motion system - powered by anime.js v4.
  * ---------------------------------------------------------------------------
  * Every animation is progressive enhancement: content is readable without it,
  * and `prefers-reduced-motion` turns the whole layer off. The module owns:
@@ -296,7 +296,7 @@ function mark(...elements: Array<HTMLElement | null>) {
  */
 function animateHero(hero: HTMLElement) {
   const profile = motionProfile()
-  // Expressive mode gets slower, longer travel — standard keeps today's pace.
+  // Expressive mode gets slower, longer travel - standard keeps today's pace.
   const D = (value: number) => Math.round(value * profile.duration)
   const T = (value: number) => Math.round(value * profile.delay)
   const V = (value: number) => Math.round(value * profile.travel)

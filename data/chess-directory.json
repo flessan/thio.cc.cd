@@ -45,6 +45,7 @@
       "id": "chess-com",
       "name": "Chess.com",
       "url": "https://www.chess.com/",
+      "logo_url": "https://images.seeklogo.com/logo-png/69/2/chess-com-logo-png_seeklogo-691113.png",
       "category": [
         "play",
         "training",
@@ -68,9 +69,36 @@
       "notes": "Large general-purpose chess platform. Account required for a persistent rated profile and full social features."
     },
     {
+      "id": "chesskid",
+      "name": "ChessKid",
+      "url": "https://www.chesskid.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chesskid.com&sz=256",
+      "category": [
+        "play",
+        "training",
+        "tournaments"
+      ],
+      "account": "Kid or adult account; account type affects permissions",
+      "features": [
+        "Fast chess",
+        "Slow chess",
+        "Bots",
+        "Puzzles",
+        "Lessons",
+        "Clubs",
+        "Tournaments",
+        "Parent and coach tools"
+      ],
+      "profile_url_template": "https://www.chesskid.com/user/{username}/profile",
+      "my_profile_url": "https://www.chesskid.com/user/CuteQuietFleece/profile",
+      "status": "active",
+      "notes": "Designed for children and schools. Kid and adult accounts have distinct safety and interaction permissions."
+    },
+    {
       "id": "lichess",
       "name": "Lichess",
       "url": "https://lichess.org/",
+      "logo_url": "https://images.seeklogo.com/logo-png/42/1/lichess-logo-png_seeklogo-428662.png",
       "category": [
         "play",
         "correspondence",
@@ -92,14 +120,38 @@
         "Tournaments"
       ],
       "profile_url_template": "https://lichess.org/@/{username}",
-      "my_profile_url": "",
+      "my_profile_url": "https://lichess.org/@/thiosaputra",
       "status": "active",
       "notes": "Public player profiles and extensive public APIs."
+    },
+    {
+      "id": "chessigma",
+      "name": "Chessigma",
+      "url": "https://www.chessigma.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessigma.com&sz=256",
+      "category": [
+        "analysis",
+        "training"
+      ],
+      "account": "Account optional; much of the analyzer works without signup",
+      "features": [
+        "Chess.com game import",
+        "Lichess game import",
+        "PGN analysis",
+        "Stockfish review",
+        "Move grades",
+        "Saved usernames and puzzles"
+      ],
+      "profile_url_template": "",
+      "my_profile_url": "",
+      "status": "active",
+      "notes": "Primarily a game-analysis tool. It is not a live chess server; its analyzer can be used without an account."
     },
     {
       "id": "world-chess",
       "name": "World Chess",
       "url": "https://worldchess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=worldchess.com&sz=256",
       "category": [
         "play",
         "training",
@@ -115,7 +167,7 @@
         "AI and coaching"
       ],
       "profile_url_template": "https://worldchess.com/@{username}",
-      "my_profile_url": "",
+      "my_profile_url": "https://worldchess.com/@flessan",
       "status": "active",
       "notes": "Current World Chess service. Username-based public profile URLs were introduced in December 2026. Verify any FIDE-rating or title claims separately before describing them."
     },
@@ -123,6 +175,7 @@
       "id": "playchess",
       "name": "Playchess (ChessBase Play)",
       "url": "https://play.chessbase.com/en/",
+      "logo_url": "https://thumb.wikimedia.org/wikipedia/de/thumb/a/a6/ChessBase-Logo.svg/1280px-ChessBase-Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
       "category": [
         "play",
         "analysis",
@@ -139,8 +192,8 @@
         "Live broadcasts",
         "Cloud game storage"
       ],
-      "profile_url_template": "",
-      "my_profile_url": "",
+      "profile_url_template": "https://play.chessbase.com/en/User/{username}",
+      "my_profile_url": "https://play.chessbase.com/en/User/flessan",
       "status": "active",
       "notes": "Playchess is hosted at play.chessbase.com; chessbase.com is the wider ChessBase ecosystem."
     },
@@ -148,6 +201,7 @@
       "id": "icc-chessclub",
       "name": "ICC Chessclub (Internet Chess Club)",
       "url": "https://www.chessclub.com/",
+      "logo_url": "https://www.chessclub.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Ftgn1jdb771wg%2F6y8iUsLapyoMDEy61tIJOY%2F8bf50b8f21cb3aac6f42756b141ac958%2FLogo_Container.webp&w=3840&q=75",
       "category": [
         "play",
         "training",
@@ -173,6 +227,7 @@
       "id": "fics",
       "name": "FICS (Free Internet Chess Server)",
       "url": "https://www.freechess.org/",
+      "logo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU6nkrTF7JMkRbpnC0rmW3dAsDe-6ELS7mD1Plp8Np63xUsNxBYSwdNt4Y&s=10",
       "category": [
         "play",
         "variants",
@@ -197,6 +252,7 @@
       "id": "chesstempo",
       "name": "Chess Tempo",
       "url": "https://chesstempo.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chesstempo.com&sz=256",
       "category": [
         "play",
         "training",
@@ -213,8 +269,8 @@
         "Game history",
         "Analysis"
       ],
-      "profile_url_template": "",
-      "my_profile_url": "",
+      "profile_url_template": "https://chesstempo.com/stats/{username}",
+      "my_profile_url": "https://chesstempo.com/stats/flessan",
       "status": "active",
       "notes": "More than a tactics trainer: it also offers online play and account-based game history."
     },
@@ -222,6 +278,7 @@
       "id": "playok",
       "name": "PlayOK",
       "url": "https://www.playok.com/en/chess/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=playok.com&sz=256",
       "category": [
         "play",
         "variants"
@@ -246,6 +303,7 @@
       "id": "flyordie-chess",
       "name": "FlyOrDie Chess",
       "url": "https://www.flyordie.com/chess",
+      "logo_url": "https://www.google.com/s2/favicons?domain=flyordie.com&sz=256",
       "category": [
         "play",
         "variants",
@@ -273,6 +331,7 @@
       "id": "sparkchess",
       "name": "SparkChess",
       "url": "https://www.sparkchess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=sparkchess.com&sz=256",
       "category": [
         "play",
         "training",
@@ -299,6 +358,7 @@
       "id": "chessiverse",
       "name": "Chessiverse",
       "url": "https://chessiverse.com/",
+      "logo_url": "https://chessiverse.com/static/img/platforms/chessiverse-logo.webp",
       "category": [
         "play",
         "training"
@@ -322,6 +382,7 @@
       "id": "evochess",
       "name": "EvoChess",
       "url": "https://www.evochess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=evochess.com&sz=256",
       "category": [
         "play",
         "correspondence",
@@ -345,6 +406,7 @@
       "id": "rustypawn",
       "name": "RustyPawn",
       "url": "https://rustypawn.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rustypawn.com&sz=256",
       "category": [
         "play",
         "tournaments",
@@ -360,40 +422,16 @@
         "Forum",
         "Player rankings"
       ],
-      "profile_url_template": "",
-      "my_profile_url": "",
+      "profile_url_template": "https://rustypawn.com/profile/profile/{username}",
+      "my_profile_url": "https://rustypawn.com/profile/profile/flessan",
       "status": "active",
       "notes": "A lightweight free chess server; public pages show top players, games and forum activity."
-    },
-    {
-      "id": "chesskid",
-      "name": "ChessKid",
-      "url": "https://www.chesskid.com/",
-      "category": [
-        "play",
-        "training",
-        "tournaments"
-      ],
-      "account": "Kid or adult account; account type affects permissions",
-      "features": [
-        "Fast chess",
-        "Slow chess",
-        "Bots",
-        "Puzzles",
-        "Lessons",
-        "Clubs",
-        "Tournaments",
-        "Parent and coach tools"
-      ],
-      "profile_url_template": "",
-      "my_profile_url": "",
-      "status": "active",
-      "notes": "Designed for children and schools. Kid and adult accounts have distinct safety and interaction permissions."
     },
     {
       "id": "tornelo",
       "name": "Tornelo",
       "url": "https://tornelo.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=tornelo.com&sz=256",
       "category": [
         "play",
         "tournaments"
@@ -417,6 +455,7 @@
       "id": "red-hot-pawn",
       "name": "Red Hot Pawn",
       "url": "https://www.redhotpawn.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=redhotpawn.com&sz=256",
       "category": [
         "correspondence",
         "community",
@@ -443,6 +482,7 @@
       "id": "gameknot",
       "name": "GameKnot",
       "url": "https://gameknot.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=gameknot.com&sz=256",
       "category": [
         "play",
         "correspondence",
@@ -471,6 +511,7 @@
       "id": "chessworld",
       "name": "ChessWorld.net",
       "url": "https://www.chessworld.net/",
+      "logo_url": "https://www.chessworld.net/gif/frontpage/chesslogo3.webp",
       "category": [
         "correspondence",
         "community",
@@ -496,6 +537,7 @@
       "id": "itsyourturn",
       "name": "ItsYourTurn.com",
       "url": "https://www.itsyourturn.com/",
+      "logo_url": "https://e.itsyourturn.com/iyt_btn2.gif",
       "category": [
         "correspondence",
         "variants",
@@ -521,6 +563,7 @@
       "id": "queen-alice",
       "name": "Queen Alice",
       "url": "https://queenalice.com/",
+      "logo_url": "https://queenalice.com/images/header.gif",
       "category": [
         "correspondence",
         "community"
@@ -542,6 +585,7 @@
       "id": "remotechess",
       "name": "remoteChess",
       "url": "https://www.remotechess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=remotechess.com&sz=256",
       "category": [
         "play",
         "correspondence",
@@ -570,6 +614,7 @@
       "id": "chess-on-the-web",
       "name": "Chess On The Web",
       "url": "https://www.chessontheweb.com/chess/home",
+      "logo_url": "https://img.sur.ly/thumbnails/620x343/c/chessontheweb.com.png",
       "category": [
         "correspondence",
         "community"
@@ -591,6 +636,7 @@
       "id": "chess-mail",
       "name": "Chess-Mail",
       "url": "https://www.chess-mail.com/",
+      "logo_url": "http://www.chess-mail.com/Images/logo.jpg",
       "category": [
         "correspondence",
         "tournaments"
@@ -611,6 +657,7 @@
       "id": "chessable",
       "name": "Chessable",
       "url": "https://www.chessable.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessable.com&sz=256",
       "category": [
         "training",
         "books"
@@ -632,6 +679,7 @@
       "id": "aimchess",
       "name": "Aimchess",
       "url": "https://aimchess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=aimchess.com&sz=256",
       "category": [
         "training",
         "analysis"
@@ -651,31 +699,10 @@
       "notes": "Connects supported chess accounts to analyze patterns across games."
     },
     {
-      "id": "decodechess",
-      "name": "DecodeChess",
-      "url": "https://decodechess.com/",
-      "category": [
-        "training",
-        "analysis"
-      ],
-      "account": "Free account; paid plans available",
-      "features": [
-        "Explainable engine analysis",
-        "Game decoding",
-        "Position explanations",
-        "Play against computer",
-        "PGN and FEN import",
-        "Saved analysis history"
-      ],
-      "profile_url_template": "",
-      "my_profile_url": "",
-      "status": "active",
-      "notes": "An analysis and coaching tool rather than a human matchmaking service."
-    },
-    {
       "id": "chessify",
       "name": "Chessify",
       "url": "https://chessify.me/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessify.me&sz=256",
       "category": [
         "training",
         "analysis",
@@ -698,6 +725,7 @@
       "id": "chessvia",
       "name": "Chessvia",
       "url": "https://www.chessvia.ai/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessvia.ai&sz=256",
       "category": [
         "training",
         "analysis"
@@ -719,6 +747,7 @@
       "id": "chessreps",
       "name": "Chessreps",
       "url": "https://www.chessreps.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessreps.com&sz=256",
       "category": [
         "training"
       ],
@@ -738,6 +767,7 @@
       "id": "chesspuzzle-net",
       "name": "ChessPuzzle.net",
       "url": "https://chesspuzzle.net/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chesspuzzle.net&sz=256",
       "category": [
         "training"
       ],
@@ -754,31 +784,10 @@
       "notes": "Registration is available for personalized puzzle training and progress."
     },
     {
-      "id": "chessigma",
-      "name": "Chessigma",
-      "url": "https://www.chessigma.com/",
-      "category": [
-        "analysis",
-        "training"
-      ],
-      "account": "Account optional; much of the analyzer works without signup",
-      "features": [
-        "Chess.com game import",
-        "Lichess game import",
-        "PGN analysis",
-        "Stockfish review",
-        "Move grades",
-        "Saved usernames and puzzles"
-      ],
-      "profile_url_template": "",
-      "my_profile_url": "",
-      "status": "active",
-      "notes": "Primarily a game-analysis tool. It is not a live chess server; its analyzer can be used without an account."
-    },
-    {
       "id": "chessdojo",
       "name": "ChessDojo",
       "url": "https://www.chessdojo.club/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessdojo.club&sz=256",
       "category": [
         "training",
         "community"
@@ -800,6 +809,7 @@
       "id": "365chess",
       "name": "365Chess",
       "url": "https://www.365chess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=365chess.com&sz=256",
       "category": [
         "analysis",
         "databases",
@@ -821,34 +831,10 @@
       "notes": "Database and study platform, not a live multiplayer server."
     },
     {
-      "id": "chessbase-account",
-      "name": "ChessBase Account",
-      "url": "https://account.chessbase.com/",
-      "category": [
-        "analysis",
-        "databases",
-        "training",
-        "books"
-      ],
-      "account": "Free account; premium account available",
-      "features": [
-        "Playchess access",
-        "Live database",
-        "Player database",
-        "Training apps",
-        "Video lessons",
-        "Tactics",
-        "Opening tools"
-      ],
-      "profile_url_template": "",
-      "my_profile_url": "",
-      "status": "active",
-      "notes": "A unified account for multiple ChessBase web services; overlaps with the separate Playchess listing."
-    },
-    {
       "id": "forward-chess",
       "name": "Forward Chess",
       "url": "https://forwardchess.com/",
+      "logo_url": "https://www.google.com/s2/favicons?domain=forwardchess.com&sz=256",
       "category": [
         "books",
         "training"

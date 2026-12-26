@@ -2,7 +2,7 @@
  * Local persistence: IndexedDB first, localStorage as a last resort.
  *
  * Only the workspace document and a small device-local sync bookkeeping record
- * are stored. Nothing here ever talks to the network — GitHub only receives data
+ * are stored. Nothing here ever talks to the network - GitHub only receives data
  * when the visitor presses "Sync to Cloud".
  */
 import type { WorkspaceDoc } from './model'

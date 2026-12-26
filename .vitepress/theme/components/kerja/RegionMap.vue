@@ -3,7 +3,7 @@
  * A self-contained atlas of Indonesia for the weather location picker.
  *
  * Leaflet is loaded lazily only when the map is actually shown. The base map is
- * drawn from the bundled cahyadsn/wilayah province polygons — no third-party
+ * drawn from the bundled cahyadsn/wilayah province polygons - no third-party
  * tile requests by default. The "Street map" button is the explicit opt-in that
  * adds OpenStreetMap raster tiles (with attribution) for people who want a
  * familiar basemap.

@@ -71,5 +71,9 @@ Aku sudah bangun. Hari yang sedang kujalani ini nyata. Tidak semua masalah dari 
 Tetap saja, ada sesuatu yang ganjil ketika bisa mengingat sebuah kehidupan yang terasa panjang, lengkap dengan segala dramanya, lalu menyadari bahwa semuanya hanya berlangsung saat tidur.
 
 Aku cuma berharap malam berikutnya tidak terasa seperti harus memulai kehidupan lain dari awal lagi.
+
+## Pada intinya
+
+Aku hampir tersiksa, untungnya agak mendingan mimpiku sekarang. Jum'at, 25/12/26
  
 <PostNav></PostNav>

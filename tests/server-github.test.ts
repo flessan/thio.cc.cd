@@ -130,7 +130,7 @@ describe('GitHub account and repository', () => {
 
 describe('workspace file contents', () => {
   it('encodes and decodes UTF-8 safely', () => {
-    const text = 'Kerja: café ☕ — 保存'
+    const text = 'Kerja: café ☕ - 保存'
     expect(decodeBase64(encodeBase64(text))).toBe(text)
   })
 

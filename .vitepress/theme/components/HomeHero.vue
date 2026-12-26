@@ -161,7 +161,7 @@ onUnmounted(() => {
 
         <p class="hero-lead">
           Self-taught web developer and automation engineer. I ship fast,
-          resilient sites and open-source tools — most proudly
+          resilient sites and open-source tools - most proudly
           <a href="/gdips">GDIPS</a>, a community-run Geometry Dash server.
         </p>
 
@@ -184,7 +184,7 @@ onUnmounted(() => {
               <circle cx="12" cy="12" r="8.5" />
               <path d="M12 7.5V12l3 1.9" />
             </svg>
-            {{ clock }} WITA
+            {{ clock }}
           </span>
           <span class="hero-meta-divider" aria-hidden="true"></span>
           <span class="hero-meta-now">
@@ -213,8 +213,8 @@ onUnmounted(() => {
           </span>
           <img
             class="hero-photo"
-            src="/images/flessan-banner.webp"
-            alt="Illustrated city skyline with a cat in a bandana — the thio.cc.cd banner art"
+            src="https://avatars.githubusercontent.com/u/132740827?v=4"
+            alt="Illustrated city skyline with a cat in a bandana - the thio.cc.cd banner art"
             width="1200"
             height="630"
             fetchpriority="high"
@@ -227,7 +227,7 @@ onUnmounted(() => {
               </svg>
             </span>
             <span class="hero-badge-text">
-              <strong>GDIPS</strong>
+              <strong>Flessan</strong>
               <span>open-source community</span>
             </span>
           </figcaption>
@@ -519,7 +519,7 @@ onUnmounted(() => {
   --lift: 0;
 }
 
-/* Soft contact shadow that slides out from under the card as it tilts — the
+/* Soft contact shadow that slides out from under the card as it tilts - the
    cheapest possible cue that the frame is floating above the page. */
 .hero-art::after {
   content: '';
@@ -632,7 +632,7 @@ onUnmounted(() => {
 }
 
 /* A pool of light under the pointer and a matching pool of shade in the far
-   corner. Two flat, blurred discs — no gradients, no blend modes — is enough
+   corner. Two flat, blurred discs - no gradients, no blend modes - is enough
    for the eye to read a glossy surface catching the light. */
 .hero-glare,
 .hero-shade {
@@ -892,7 +892,7 @@ onUnmounted(() => {
 
 /* Expressive mode: a very slow breath on the card. It animates the individual
    `scale` property, so it composes with the pointer tilt instead of replacing
-   it — one transform pipeline, no fighting. */
+   it - one transform pipeline, no fighting. */
 html[data-motion='playful'] .hero-figure {
   animation: hero-breathe 9.6s 2.4s ease-in-out infinite alternate;
 }
