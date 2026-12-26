@@ -35,7 +35,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', syncNarrow))
 const placeholder = computed(() =>
   narrow.value
     ? 'Search or paste a link'
-    : `Search with ${engine.value.name} — or type a URL`
+    : `Search with ${engine.value.name} - or type a URL`
 )
 
 function selectEngine(id: Engine['id']) {

@@ -41,4 +41,5 @@ I keep lots of little places online instead of one big website. These are the on
 
 </div>
 
+And much more, next time i'll full this list
 Old work is part of the work: earlier sites stay online, and nothing gets quietly deleted.

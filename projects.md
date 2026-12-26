@@ -30,20 +30,11 @@ The list below is my curated reference - it works even when the GitHub API doesn
 **[GDIPS](https://github.com/flessan/GDIPS)**
 <br>Geometry Dash Indonesia Private Server, open-source and community-driven
 
-**[Freedom-List](https://github.com/flessan/Freedom-List)**
-<br>"Pomni Pomni Pomni" - a list of free Geometry Dash servers
-
 **[gmd2txt](https://github.com/flessan/gmd2txt)**
-<br>Remux your GDShare files into .txt Fresh Files (simple)
+<br>Sum workspace for gdps modders
 
 **[NovaUi-Web-Downloads](https://github.com/flessan/NovaUi-Web-Downloads)**
 <br>Download page for Nova UI, a Geode-based Geometry Dash texture pack
-
-**[freedomdotgamerdotgd](https://github.com/flessan/freedomdotgamerdotgd)**
-<br>A web version of GD ripped from geometrydash.com, tweaked to run other levels
-
-**[Classic-Mobile-Website](https://github.com/flessan/Classic-Mobile-Website)**
-<br>The official Classic 7 website used on classic7.lol (fork)
 
 ## Tools & automation
 
@@ -56,9 +47,6 @@ The list below is my curated reference - it works even when the GitHub API doesn
 **[RECQR](https://github.com/flessan/RECQR)**
 <br>Realtime QR scanner, for devs and end-users
 
-**[teksreceh](https://github.com/flessan/teksreceh)**
-<br>Generator Teks Paling Ngaco Se-Indonesia - a museum of +62 netizen typing: Alay, UwU, Rimsvek, Binary
-
 **[TMY](https://github.com/flessan/TMY)**
 <br>Transcript Mode for YouTube, just like Spotify lyrics
 
@@ -67,9 +55,6 @@ The list below is my curated reference - it works even when the GitHub API doesn
 
 **[cekram](https://github.com/flessan/cekram)**
 <br>Universal RAM monitor + auto-purge, multi-language (ID/EN) and cross-platform
-
-**[nurlaily](https://github.com/flessan/nurlaily)**
-<br>Write a daily journal from the terminal, then publish it as a static site
 
 **[GitAPITaker](https://github.com/flessan/GitAPITaker)**
 <br>Turn Git-Hub-Lab-Tea (and more) URLs into API responses
@@ -89,27 +74,18 @@ The list below is my curated reference - it works even when the GitHub API doesn
 <br>Community-driven music, without the paywall - live at [tune.thio.cc.cd](https://tune.thio.cc.cd)
 
 **[kotacet](https://github.com/flessan/kotacet)**
-<br>"Chat secara Real-Time! Gratis!" - the idea is real, the code is still a twinkle in the repo
-
-**[Rakyat](https://github.com/flessan/Rakyat)**
-<br>We're Fed Up - a collection of factual information affected by diversion
-
-**[grenefy-ui](https://github.com/flessan/grenefy-ui)**
-<br>A React + Tailwind component library with a neo-brutalism approach
+<br>Kirim mediashare, gratis self-hosted :p
 
 **[Games](https://github.com/flessan/Games)**
 <br>All my browser games
 
-**[Rubik](https://github.com/flessan/Rubik)**
-<br>Rubik's Cube site: timer, tutorial, algorithms - and a secret 3D solver
+**[Rubik](https://github.com/flessan/laravel)**
+<br>All my projects using laravel framework
 
 ## Linux & desktop
 
-**[slate-de](https://github.com/flessan/slate-de)**
-<br>A CLI-based, pane-oriented Wayland desktop environment in Rust
-
-**[walru](https://github.com/flessan/walru)**
-<br>Terminal-based wallpaper changer for Hyprpaper written in Rust
+**[slate-script](https://github.com/flessan/slate-script)**
+<br>A Script for running gui apps on tty
 
 **[MyCom](https://github.com/flessan/MyCom)**
 <br>Backups and setups - a modern .bashrc for Linux developers
@@ -126,13 +102,10 @@ The list below is my curated reference - it works even when the GitHub API doesn
 <br>The SMKN 4 Banjarmasin student projects organization I'm part of
 
 **[smk4-projects](https://github.com/flessan/smk4-projects)**
-<br>Fork of skenpat/skenpat - proyek (bukan tugas) yang dikerjakan di SMKN 4 Banjarmasin
+<br>Maunya sih dijadiin proyek monorepo
 
 **[green](https://github.com/flessan/green)**
 <br>Website for the school's environmental organization (Green Gen)
-
-**[arduino-uno](https://github.com/flessan/arduino-uno)**
-<br>Arduino UNO sketches for class XI RPL 1 at SMKN 4 Banjarmasin
 
 **[p3k](https://github.com/flethio/p3k)**
 <br>Panduan Lengkap P3K Untuk Pemula / PMR - a first-aid guide for the school's Red Cross Youth
@@ -151,5 +124,4 @@ The list below is my curated reference - it works even when the GitHub API doesn
 **[register](https://github.com/flessan/register)**
 <br>Fork of is-a.dev register - grab your own '.is-a.dev' subdomain
 
-**[Telegraph-Image](https://github.com/flessan/Telegraph-Image)**
-<br>Google Photo but it's Google Drive (using Telegram backend)
+And much more, next time it's more list here.

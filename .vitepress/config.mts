@@ -212,6 +212,7 @@ const sectionNames: Record<string, string> = {
   gdips: 'GDIPS',
   timeline: 'Timeline',
   ecosystem: 'Ecosystem',
+  catur: 'Chess',
   support: 'Support'
 }
 
@@ -918,6 +919,7 @@ ${items}
           { text: 'GDIPS', link: '/gdips' },
           { text: 'Timeline', link: '/timeline' },
           { text: 'Ecosystem', link: '/ecosystem' },
+          { text: 'Chess', link: '/catur' },
         ]
       }
     ],
