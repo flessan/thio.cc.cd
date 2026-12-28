@@ -247,7 +247,7 @@ export function getBlogPosts(blogDirectory = path.resolve(process.cwd(), 'blog')
         category: text(frontmatter.category, legacyCategories[slug] ?? 'Notes') || 'Notes',
         image,
         imageAlt,
-        language: language.startsWith('id') ? 'id' : 'en',
+        language: (language.startsWith('id') ? 'id' : 'en') as BlogPost['language'],
         topics: postTopics.length ? postTopics : legacyTopics[slug] ?? keywords
       }
     })
