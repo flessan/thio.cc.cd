@@ -142,7 +142,15 @@ function hideBrokenLogo(event: Event): void {
           :aria-label="actionLabel(platform) + ': ' + platform.name"
         >
           <div class="catur-logo-placeholder" aria-hidden="true">
-            <span class="catur-logo-inner"></span>
+            <span class="catur-logo-inner">
+              <img
+                :src="platform.logo_url"
+                :alt="''"
+                loading="lazy"
+                decoding="async"
+                @error="hideBrokenLogo"
+              />
+            </span>
           </div>
 
           <div class="catur-card-body">
@@ -488,6 +496,14 @@ function hideBrokenLogo(event: Event): void {
   background: var(--md-surface-container-highest);
   transform: scale(1);
   transform-origin: 50% 60%;
+}
+
+.catur-logo-inner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  object-fit: contain;
 }
 
 .catur-card:hover .catur-logo-inner,

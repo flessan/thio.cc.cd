@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { defineConfig } from 'vitepress'
 import { getBlogPosts } from './blog-posts'
+import { configureGithubMarkdown } from './markdown-gfm'
 
 const blogPosts = getBlogPosts()
 
@@ -361,6 +362,12 @@ export default defineConfig({
   description: ogDescription,
 
   lastUpdated: true,
+
+  markdown: {
+    config(md) {
+      configureGithubMarkdown(md)
+    }
+  },
 
   // Cloudflare Pages: build output is .vitepress/dist (see package.json / README)
   cleanUrls: true,

@@ -10,6 +10,7 @@ describe('chess directory', () => {
     for (const platform of directory.platforms) {
       expect(platform.name).toBeTruthy()
       expect(platform.account).toBeTruthy()
+      expect(new URL(platform.logo_url).protocol).toMatch(/^https?:$/)
       expect(platform.features.length).toBeGreaterThan(0)
       expect(platform.category.length).toBeGreaterThan(0)
     }

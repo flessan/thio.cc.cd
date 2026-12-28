@@ -1615,3 +1615,88 @@ html[data-density='compact'] .vp-doc > div > h2 {
     will-change: auto;
   }
 }
+
+
+/* GitHub-flavored Markdown: task lists, footnotes, and alert callouts. */
+.vp-doc .contains-task-list {
+  padding-left: 0.35rem;
+}
+
+.vp-doc .task-list-item {
+  list-style: none;
+}
+
+.vp-doc .task-list-item-checkbox {
+  width: 1rem;
+  height: 1rem;
+  margin: 0 0.5rem 0 0;
+  accent-color: var(--md-primary);
+  vertical-align: -0.12em;
+}
+
+.vp-doc .footnotes {
+  margin-top: 2.2rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--md-outline-variant);
+}
+
+.vp-doc .footnotes-list {
+  padding-left: 1.35rem;
+}
+
+.vp-doc .footnotes-list li {
+  padding-left: 0.2rem;
+  font-size: 0.9rem;
+}
+
+.vp-doc .footnote-ref {
+  margin-inline: 0.08em;
+  font-size: 0.76em;
+}
+
+.vp-doc .footnote-backref {
+  margin-left: 0.35rem;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.vp-doc .github-alert {
+  margin: 1.4rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--md-outline-variant);
+  border-left: 3px solid var(--md-primary);
+  border-radius: var(--md-shape-lg);
+  background: var(--md-surface-container-low);
+}
+
+.vp-doc .github-alert > .custom-block-title {
+  margin: 0 0 0.35rem;
+  color: var(--md-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+}
+
+.vp-doc .github-alert > p:last-child {
+  margin-bottom: 0;
+}
+
+.vp-doc .github-alert.tip {
+  border-left-color: var(--md-tertiary);
+}
+
+.vp-doc .github-alert.tip > .custom-block-title {
+  color: var(--md-tertiary);
+}
+
+.vp-doc .github-alert.warning,
+.vp-doc .github-alert.caution,
+.vp-doc .github-alert.danger {
+  border-left-color: var(--md-error);
+}
+
+.vp-doc .github-alert.warning > .custom-block-title,
+.vp-doc .github-alert.caution > .custom-block-title,
+.vp-doc .github-alert.danger > .custom-block-title {
+  color: var(--md-error);
+}

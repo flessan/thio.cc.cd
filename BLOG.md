@@ -47,3 +47,28 @@ No catalogue file or navigation entry needs to be edited. During `pnpm dev`, add
 ## Before publishing
 
 Run `pnpm run check` to typecheck the site, run the tests, and build the production output.
+
+
+## GitHub-flavored Markdown
+
+Blog articles use VitePress' GitHub-style Markdown renderer. Alongside ordinary Markdown, you can use tables, automatic links, strikethrough, reference links, task lists, footnotes, and GitHub alerts.
+
+```md
+- [ ] Draft the article
+- [x] Add the cover image
+
+| Feature | Status |
+| --- | --- |
+| Task lists | Ready |
+| Footnotes | Ready |
+
+This links to [VitePress][vitepress] and cites a note.[^source]
+
+[vitepress]: https://vitepress.dev/
+[^source]: Footnotes are collected at the bottom of the article with a link back to the reference.
+
+> [!TIP]
+> Use alerts for notes that should stand out from the surrounding text.
+```
+
+Supported alert markers are `NOTE`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION`, `DANGER`, and `INFO`. Standard HTML Markdown blocks such as `<details>` and `<kbd>` remain available too.

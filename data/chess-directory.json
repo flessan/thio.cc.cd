@@ -65,7 +65,8 @@
       "profile_url_template": "https://www.chess.com/member/{username}",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Large general-purpose chess platform. Account required for a persistent rated profile and full social features."
+      "notes": "Large general-purpose chess platform. Account required for a persistent rated profile and full social features.",
+      "logo_url": "https://images.seeklogo.com/logo-png/69/2/chess-com-logo-png_seeklogo-691113.png"
     },
     {
       "id": "chesskid",
@@ -90,7 +91,8 @@
       "profile_url_template": "https://www.chesskid.com/user/{username}/profile",
       "my_profile_url": "https://www.chesskid.com/user/CuteQuietFleece/profile",
       "status": "active",
-      "notes": "Designed for children and schools. Kid and adult accounts have distinct safety and interaction permissions."
+      "notes": "Designed for children and schools. Kid and adult accounts have distinct safety and interaction permissions.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chesskid.com&sz=256"
     },
     {
       "id": "lichess",
@@ -119,7 +121,8 @@
       "profile_url_template": "https://lichess.org/@/{username}",
       "my_profile_url": "https://lichess.org/@/thiosaputra",
       "status": "active",
-      "notes": "Public player profiles and extensive public APIs."
+      "notes": "Public player profiles and extensive public APIs.",
+      "logo_url": "https://images.seeklogo.com/logo-png/42/1/lichess-logo-png_seeklogo-428662.png"
     },
     {
       "id": "chessigma",
@@ -141,7 +144,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Primarily a game-analysis tool. It is not a live chess server; its analyzer can be used without an account."
+      "notes": "Primarily a game-analysis tool. It is not a live chess server; its analyzer can be used without an account.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessigma.com&sz=256"
     },
     {
       "id": "world-chess",
@@ -164,7 +168,8 @@
       "profile_url_template": "https://worldchess.com/@{username}",
       "my_profile_url": "https://worldchess.com/@flessan",
       "status": "active",
-      "notes": "Current World Chess service. Username-based public profile URLs were introduced in December 2026. Verify any FIDE-rating or title claims separately before describing them."
+      "notes": "Current World Chess service. Username-based public profile URLs were introduced in December 2026. Verify any FIDE-rating or title claims separately before describing them.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=worldchess.com&sz=256"
     },
     {
       "id": "playchess",
@@ -189,7 +194,8 @@
       "profile_url_template": "https://play.chessbase.com/en/User/{username}",
       "my_profile_url": "https://play.chessbase.com/en/User/flessan",
       "status": "active",
-      "notes": "Playchess is hosted at play.chessbase.com; chessbase.com is the wider ChessBase ecosystem."
+      "notes": "Playchess is hosted at play.chessbase.com; chessbase.com is the wider ChessBase ecosystem.",
+      "logo_url": "https://thumb.wikimedia.org/wikipedia/de/thumb/a/a6/ChessBase-Logo.svg/1280px-ChessBase-Logo.svg.png?utm_source=de.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
     },
     {
       "id": "icc-chessclub",
@@ -214,7 +220,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "The modern Chessclub service relaunched in 2024; do not confuse it with old screenshots of the legacy ICC client."
+      "notes": "The modern Chessclub service relaunched in 2024; do not confuse it with old screenshots of the legacy ICC client.",
+      "logo_url": "https://www.chessclub.com/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Ftgn1jdb771wg%2F6y8iUsLapyoMDEy61tIJOY%2F8bf50b8f21cb3aac6f42756b141ac958%2FLogo_Container.webp&w=3840&q=75"
     },
     {
       "id": "fics",
@@ -238,7 +245,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Classic Internet Chess Server. Can be accessed using compatible chess clients as well as its web interface."
+      "notes": "Classic Internet Chess Server. Can be accessed using compatible chess clients as well as its web interface.",
+      "logo_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU6nkrTF7JMkRbpnC0rmW3dAsDe-6ELS7mD1Plp8Np63xUsNxBYSwdNt4Y&s=10"
     },
     {
       "id": "chesstempo",
@@ -263,7 +271,8 @@
       "profile_url_template": "https://chesstempo.com/stats/{username}",
       "my_profile_url": "https://chesstempo.com/stats/flessan",
       "status": "active",
-      "notes": "More than a tactics trainer: it also offers online play and account-based game history."
+      "notes": "More than a tactics trainer: it also offers online play and account-based game history.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chesstempo.com&sz=256"
     },
     {
       "id": "playok",
@@ -287,7 +296,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "A multi-game portal with chess, shogi, xiangqi, go and other board games."
+      "notes": "A multi-game portal with chess, shogi, xiangqi, go and other board games.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=playok.com&sz=256"
     },
     {
       "id": "flyordie-chess",
@@ -314,7 +324,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Guest play is possible; sign in for ratings, saved progress, chat and personalized settings."
+      "notes": "Guest play is possible; sign in for ratings, saved progress, chat and personalized settings.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=flyordie.com&sz=256"
     },
     {
       "id": "sparkchess",
@@ -340,7 +351,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "The site supports guest play; a registered account stores games and enables additional multiplayer features."
+      "notes": "The site supports guest play; a registered account stores games and enables additional multiplayer features.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=sparkchess.com&sz=256"
     },
     {
       "id": "chessiverse",
@@ -363,7 +375,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Focused on playing against a large collection of human-style bots rather than a traditional human matchmaking server."
+      "notes": "Focused on playing against a large collection of human-style bots rather than a traditional human matchmaking server.",
+      "logo_url": "https://chessiverse.com/static/img/platforms/chessiverse-logo.webp"
     },
     {
       "id": "evochess",
@@ -386,7 +399,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Supports standard chess and a broad set of variants in both live and correspondence formats."
+      "notes": "Supports standard chess and a broad set of variants in both live and correspondence formats.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=evochess.com&sz=256"
     },
     {
       "id": "rustypawn",
@@ -410,7 +424,8 @@
       "profile_url_template": "https://rustypawn.com/profile/profile/{username}",
       "my_profile_url": "https://rustypawn.com/profile/profile/flessan",
       "status": "active",
-      "notes": "A lightweight free chess server; public pages show top players, games and forum activity."
+      "notes": "A lightweight free chess server; public pages show top players, games and forum activity.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=rustypawn.com&sz=256"
     },
     {
       "id": "tornelo",
@@ -433,7 +448,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Primarily an event and tournament platform rather than an always-open public matchmaking lobby."
+      "notes": "Primarily an event and tournament platform rather than an always-open public matchmaking lobby.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=tornelo.com&sz=256"
     },
     {
       "id": "red-hot-pawn",
@@ -459,7 +475,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Long-running correspondence chess community with web and mobile apps."
+      "notes": "Long-running correspondence chess community with web and mobile apps.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=redhotpawn.com&sz=256"
     },
     {
       "id": "gameknot",
@@ -487,7 +504,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Supports both turn-based and real-time games."
+      "notes": "Supports both turn-based and real-time games.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=gameknot.com&sz=256"
     },
     {
       "id": "chessworld",
@@ -512,7 +530,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Focused on relaxed turn-based games played over hours or days."
+      "notes": "Focused on relaxed turn-based games played over hours or days.",
+      "logo_url": "https://www.chessworld.net/gif/frontpage/chesslogo3.webp"
     },
     {
       "id": "itsyourturn",
@@ -537,7 +556,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Multi-game correspondence community; chess is one of many supported games."
+      "notes": "Multi-game correspondence community; chess is one of many supported games.",
+      "logo_url": "https://e.itsyourturn.com/iyt_btn2.gif"
     },
     {
       "id": "queen-alice",
@@ -558,7 +578,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "A correspondence-only community; players can leave games for long periods between moves."
+      "notes": "A correspondence-only community; players can leave games for long periods between moves.",
+      "logo_url": "https://queenalice.com/images/header.gif"
     },
     {
       "id": "remotechess",
@@ -586,7 +607,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "The service has a free-player tier and paid options. Its own website reported active service updates in December 2026."
+      "notes": "The service has a free-player tier and paid options. Its own website reported active service updates in December 2026.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=remotechess.com&sz=256"
     },
     {
       "id": "chess-on-the-web",
@@ -607,7 +629,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "A browser-based correspondence server with email verification and notifications."
+      "notes": "A browser-based correspondence server with email verification and notifications.",
+      "logo_url": "https://img.sur.ly/thumbnails/620x343/c/chessontheweb.com.png"
     },
     {
       "id": "chess-mail",
@@ -627,7 +650,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "A correspondence chess server; check current activity and registration availability before highlighting."
+      "notes": "A correspondence chess server; check current activity and registration availability before highlighting.",
+      "logo_url": "http://www.chess-mail.com/Images/logo.jpg"
     },
     {
       "id": "chessable",
@@ -648,7 +672,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "A learning platform, not a live chess server."
+      "notes": "A learning platform, not a live chess server.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessable.com&sz=256"
     },
     {
       "id": "aimchess",
@@ -670,7 +695,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Connects supported chess accounts to analyze patterns across games."
+      "notes": "Connects supported chess accounts to analyze patterns across games.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=aimchess.com&sz=256"
     },
     {
       "id": "chessify",
@@ -692,7 +718,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Cloud analysis and database tools."
+      "notes": "Cloud analysis and database tools.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessify.me&sz=256"
     },
     {
       "id": "chessvia",
@@ -713,7 +740,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "AI coaching and analysis service. Do not assume it has a public player-profile URL."
+      "notes": "AI coaching and analysis service. Do not assume it has a public player-profile URL.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessvia.ai&sz=256"
     },
     {
       "id": "chessreps",
@@ -732,7 +760,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Users can start a course without an account; account/profile URL is not necessary for basic access."
+      "notes": "Users can start a course without an account; account/profile URL is not necessary for basic access.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessreps.com&sz=256"
     },
     {
       "id": "chesspuzzle-net",
@@ -751,7 +780,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Registration is available for personalized puzzle training and progress."
+      "notes": "Registration is available for personalized puzzle training and progress.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chesspuzzle.net&sz=256"
     },
     {
       "id": "chessdojo",
@@ -772,7 +802,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "A structured training community rather than a general online-play server."
+      "notes": "A structured training community rather than a general online-play server.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=chessdojo.club&sz=256"
     },
     {
       "id": "365chess",
@@ -796,7 +827,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Database and study platform, not a live multiplayer server."
+      "notes": "Database and study platform, not a live multiplayer server.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=365chess.com&sz=256"
     },
     {
       "id": "forward-chess",
@@ -817,7 +849,8 @@
       "profile_url_template": "",
       "my_profile_url": "",
       "status": "active",
-      "notes": "Chess-book reader and study library, not an online playing server."
+      "notes": "Chess-book reader and study library, not an online playing server.",
+      "logo_url": "https://www.google.com/s2/favicons?domain=forwardchess.com&sz=256"
     }
   ],
   "historical_or_merged": [
