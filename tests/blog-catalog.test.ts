@@ -57,18 +57,20 @@ describe('blog catalogue', () => {
   it('discovers a new Markdown file without editing a catalogue', () => {
     const temporaryDirectory = mkdtempSync(path.join(os.tmpdir(), 'thio-blog-'))
     try {
-      writeFileSync(path.join(temporaryDirectory, 'new-note.md'), \`---
-title: "A new note"
-date: "2026-12-28"
-description: "A note added directly to the blog folder."
-category: "Build notes"
-inLanguage: "en"
-topics:
-  - "Vite"
-  - "Markdown"
----
-# A new note
-\`)
+      writeFileSync(path.join(temporaryDirectory, 'new-note.md'), [
+        '---',
+        'title: "A new note"',
+        'date: "2026-12-28"',
+        'description: "A note added directly to the blog folder."',
+        'category: "Build notes"',
+        'inLanguage: "en"',
+        'topics:',
+        '  - "Vite"',
+        '  - "Markdown"',
+        '---',
+        '# A new note',
+        ''
+      ].join('\n'))
       const posts = getBlogPosts(temporaryDirectory)
       expect(posts).toHaveLength(1)
       expect(posts[0]).toMatchObject({
