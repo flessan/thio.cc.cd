@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { blogPosts } from '../../blog-posts'
+import blogPosts from 'virtual:blog-posts'
 
 const props = withDefaults(defineProps<{ limit?: number }>(), { limit: 3 })
 const posts = computed(() => blogPosts.slice(0, Math.max(1, props.limit ?? 3)))

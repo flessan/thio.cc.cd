@@ -25,6 +25,8 @@ Email [tio@cc.cc](mailto:tio@cc.cc)<CopyButton text="tio@cc.cc" label="Copy emai
 **[Sociabuzz](https://sociabuzz.com/flessan)**
 <br>Memberships and support
 
+## QRIS Scan 4 All
+
 <img src="/images/qris.png" alt="QRIS code for supporting Flessan" width="256" height="256" loading="lazy" decoding="async">
 
 ## Free ways that mean everything

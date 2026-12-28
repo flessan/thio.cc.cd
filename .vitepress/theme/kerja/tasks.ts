@@ -295,7 +295,7 @@ export interface FocusItem {
 
 /**
  * What the dashboard puts in front of the visitor: overdue work first, then
- * today's ranked tasks, then the most important undated task — never the whole
+ * today's ranked tasks, then the most important undated task - never the whole
  * list. `limit` keeps it to a small, actionable set.
  */
 export function focusTasks(tasks: Task[], now = new Date(), limit = 3): FocusItem[] {

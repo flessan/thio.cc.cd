@@ -9,7 +9,7 @@ description: "M. Thio Saputra - known online as Flessan. Self-taught web develop
 
 My name is Thio Saputra. Muhammad Thio Saputra, people shorten it to "M." and I don't really like that, so instead of adding "M." I think it's better to just hide it. Online, I'm **Flessan** - also Fless, Flethio, or Thio2009_, depending on which corner of the internet you found first.
 
-I'm a self-taught developer with a deep love for **Geometry Dash** and community-driven projects. My work blends technical problem-solving with creative expression, especially through [GDIPS](./gdips.md), my passion-driven Geometry Dash private server for Indonesia.
+I'm a self-taught developer with a deep love for **Geometry Dash** and community-driven projects. My work blends technical problem-solving with creative expression, especially through my DEAD Geometry Dash Private Server [GDIPS](./gdips.md), my passion-driven Geometry Dash private server for Indonesia.
 
 I build and deploy fast, scalable static and dynamic web applications. I'm proficient in Bash and modern frontend tools to automate workflows and transform static setups into interactive, full-stack experiences.
 

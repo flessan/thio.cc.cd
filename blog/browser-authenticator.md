@@ -49,10 +49,14 @@ The most sensitive information is not the six-digit code on screen. It is the un
 
 Browser storage should not be treated as a magic security vault. A compromised browser profile or an unsafe export can put the account secrets at risk. Convenient synchronization is not worth silently copying secrets somewhere they should not be.
 
-## Start small, but be honest about the limits
+## Conclussion
 
 For an experiment, I would begin with one supported OTP flow, local storage, clear labels, a visible refresh countdown, and a careful import/export story. Then I would test the same core logic through a browser extension and a standalone interface before promising broad platform support.
 
 I have not turned this idea into a finished authenticator. For now, it is a design question worth exploring: the browser can be a genuinely useful cross-platform surface, but security decisions need to come before the feature checklist.
+
+## Pada intinya
+
+Malas, mending jadi konsumen :p
 
 <PostNav></PostNav>

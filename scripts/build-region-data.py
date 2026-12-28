@@ -3,7 +3,7 @@
 Build the region data used by the /kerja weather picker.
 
 Source: https://github.com/cahyadsn/wilayah (MIT)
-  db/wilayah_level_1_2.sql — provinces and kabupaten/kota with centroid
+  db/wilayah_level_1_2.sql - provinces and kabupaten/kota with centroid
   coordinates, elevation, timezone, area, population and simplified polygons.
 
 This script is not part of the site build. Run it only when the upstream data
@@ -34,7 +34,7 @@ BMKG_PATH = ROOT / "data" / "bmkg-locations.json"
 PROVINCE_PATH = ROOT / "data" / "wilayah-provinces.json"
 GEO_PATH = ROOT / "public" / "geo" / "indonesia-provinces.geojson"
 
-TOLERANCE = 0.008  # degrees, roughly 800 m — plenty at country zoom
+TOLERANCE = 0.008  # degrees, roughly 800 m - plenty at country zoom
 NUMBER = r"(?:-?[\d.]+|NULL)"
 HEAD_RE = re.compile(
     r"\('([^']*)','((?:[^']|'')*)','((?:[^']|'')*)',\s*"

@@ -287,27 +287,27 @@ function taskValue(task: Task, field: string): string {
     case 'title':
       return task.title
     case 'description':
-      return task.description ? task.description.slice(0, 120) : '—'
+      return task.description ? task.description.slice(0, 120) : '-'
     case 'priority':
       return PRIORITY_LABEL[task.priority]
     case 'category':
-      return task.category || '—'
+      return task.category || '-'
     case 'status':
       return task.status === 'done' ? 'Completed' : 'Open'
     case 'startAt':
-      return task.startAt ? dateTimeLabel(task.startAt) : '—'
+      return task.startAt ? dateTimeLabel(task.startAt) : '-'
     case 'dueAt':
-      return task.dueAt ? dateTimeLabel(task.dueAt) : '—'
+      return task.dueAt ? dateTimeLabel(task.dueAt) : '-'
     case 'estimateMinutes':
-      return task.estimateMinutes ? `${task.estimateMinutes} min` : '—'
+      return task.estimateMinutes ? `${task.estimateMinutes} min` : '-'
     case 'reminderAt':
-      return task.reminderAt ? dateTimeLabel(task.reminderAt) : '—'
+      return task.reminderAt ? dateTimeLabel(task.reminderAt) : '-'
     case 'outdoor':
       return task.outdoor ? 'Yes' : 'No'
     case 'subtasks':
       return task.subtasks.length
         ? `${task.subtasks.filter((item) => item.done).length}/${task.subtasks.length} done`
-        : '—'
+        : '-'
     default:
       return ''
   }
