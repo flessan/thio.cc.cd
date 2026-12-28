@@ -252,11 +252,11 @@ const copyButtonLabel = computed(() => copiedInvite.value ? 'Tautan undangan ter
 const socialLinks = [
   { id: 'github', label: 'GitHub', icon: 'fa-brands fa-github', url: 'https://github.com/flessan' },
   { id: 'discord', label: 'Discord', icon: 'fa-brands fa-discord', url: 'https://discord.com/users/776722084030054421' },
-  { id: 'instagram', label: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://instagram.com/YOUR_USERNAME' },
-  { id: 'youtube', label: 'YouTube', icon: 'fa-brands fa-youtube', url: 'https://youtube.com/@YOUR_CHANNEL' },
-  { id: 'tiktok', label: 'TikTok', icon: 'fa-brands fa-tiktok', url: 'https://tiktok.com/@YOUR_USERNAME' },
-  { id: 'x', label: 'X', icon: 'fa-brands fa-x-twitter', url: 'https://x.com/YOUR_USERNAME' },
-  { id: 'telegram', label: 'Telegram', icon: 'fa-brands fa-telegram', url: 'https://t.me/YOUR_USERNAME' }
+  { id: 'instagram', label: 'Instagram', icon: 'fa-brands fa-instagram', url: 'https://instagram.com/flethio' },
+  { id: 'youtube', label: 'YouTube', icon: 'fa-brands fa-youtube', url: 'https://youtube.com/@flethio' },
+  { id: 'tiktok', label: 'TikTok', icon: 'fa-brands fa-tiktok', url: 'https://tiktok.com/@fletiktok' },
+  { id: 'x', label: 'X', icon: 'fa-brands fa-x-twitter', url: 'https://x.com/thio2009_' },
+  { id: 'telegram', label: 'Telegram', icon: 'fa-brands fa-telegram', url: 'https://t.me/chfless' }
 ] as const
 
 type ActivityMenu = string | null
@@ -309,8 +309,8 @@ async function writeClipboard(text: string) {
 async function copyActivityDetails(kind: string) {
   const activity = richActivities.value.find(item => activityMenuKey(item) === kind) || currentActivity.value
   const value = kind === 'spotify'
-    ? [spotify.value?.song, spotify.value?.artist, spotify.value?.album ? `Album: ${spotify.value.album}` : '', spotifyUrl.value].filter(Boolean).join(' — ')
-    : [activity?.name, activity?.details, activity?.state, activity?.platform ? `Platform: ${activity.platform}` : '', activity?.timestamps?.start ? `Started: ${new Date(activity.timestamps.start).toISOString()}` : '', activity?.assets?.large_text, activity?.buttons?.join(', ')].filter(Boolean).join(' — ')
+    ? [spotify.value?.song, spotify.value?.artist, spotify.value?.album ? `Album: ${spotify.value.album}` : '', spotifyUrl.value].filter(Boolean).join(' - ')
+    : [activity?.name, activity?.details, activity?.state, activity?.platform ? `Platform: ${activity.platform}` : '', activity?.timestamps?.start ? `Started: ${new Date(activity.timestamps.start).toISOString()}` : '', activity?.assets?.large_text, activity?.buttons?.join(', ')].filter(Boolean).join(' - ')
   const copied = await writeClipboard(value)
   closeActivityMenu()
   activityMenuNotice.value = copied ? 'Details copied to clipboard' : 'Could not copy details'
@@ -768,7 +768,7 @@ onUnmounted(() => {
               href="https://discord.com/users/776722084030054421"
               target="_blank"
               rel="noopener noreferrer"
-              :aria-label="button + ' — open Flessann’s Discord profile'"
+              :aria-label="button + ' - open Flessann’s Discord profile'"
               :title="'Open Flessann’s Discord profile (' + button + ')'"
             >
               <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>{{ button }}

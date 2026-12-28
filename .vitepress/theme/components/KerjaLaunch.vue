@@ -12,7 +12,7 @@
       <strong>My day, my links, one workspace</strong>
       <span class="launch-desc">
         Search across ten engines, jump to pinned tools, plan priorities, and
-        check the BMKG forecast — local-first, with manual cloud backup.
+        check the BMKG forecast - local-first, with manual cloud backup.
       </span>
     </span>
 

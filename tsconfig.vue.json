@@ -2,7 +2,9 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
   "include": [
     "types/**/*.d.ts",
@@ -11,9 +13,13 @@
     ".vitepress/theme/components/Kerja.vue",
     ".vitepress/theme/components/KerjaHome.vue",
     ".vitepress/theme/components/KerjaLaunch.vue",
+    ".vitepress/theme/components/Catur.vue",
     ".vitepress/theme/virtual-kerja-shortcuts.d.ts",
     ".vitepress/theme/customize.ts",
     ".vitepress/theme/effects.ts",
-    ".vitepress/theme/motion.ts"
+    ".vitepress/theme/motion.ts",
+    ".vitepress/theme/components/BlogDirectory.vue",
+    ".vitepress/theme/components/LatestPosts.vue",
+    ".vitepress/theme/components/PostNav.vue"
   ]
 }

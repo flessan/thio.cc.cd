@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vitepress'
-import { blogPosts } from '../../blog-posts'
+import blogPosts from 'virtual:blog-posts'
 
 const posts = blogPosts.map((post) => ({
   slug: '/blog/' + post.slug,

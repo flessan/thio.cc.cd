@@ -2,7 +2,9 @@ import fs from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { defineConfig } from 'vitepress'
-import { blogPosts } from './blog-posts'
+import { getBlogPosts } from './blog-posts'
+
+const blogPosts = getBlogPosts()
 
 const siteUrl = 'https://thio.cc.cd'
 const ogDescription = `Flessan's projects, writing, and communities`
@@ -212,7 +214,47 @@ const sectionNames: Record<string, string> = {
   gdips: 'GDIPS',
   timeline: 'Timeline',
   ecosystem: 'Ecosystem',
+  catur: 'Chess',
   support: 'Support'
+}
+
+
+/** Expose the Markdown-derived catalogue to Vue and refresh it as blog files change. */
+function blogPostsPlugin() {
+  const blogDirectory = path.resolve(process.cwd(), 'blog')
+  const virtualModuleId = 'virtual:blog-posts'
+  const resolvedVirtualModuleId = String.fromCharCode(0) + virtualModuleId
+
+  return {
+    name: 'blog-posts',
+    resolveId(id: string) {
+      if (id === virtualModuleId) return resolvedVirtualModuleId
+    },
+    load(this: { addWatchFile: (file: string) => void }, id: string) {
+      if (id !== resolvedVirtualModuleId) return
+      if (fs.existsSync(blogDirectory)) {
+        for (const entry of fs.readdirSync(blogDirectory, { withFileTypes: true })) {
+          if (entry.isFile() && entry.name.endsWith('.md')) {
+            this.addWatchFile(path.join(blogDirectory, entry.name))
+          }
+        }
+      }
+      return 'export default ' + JSON.stringify(getBlogPosts(blogDirectory)) + ';'
+    },
+    configureServer(server: any) {
+      server.watcher.add(blogDirectory)
+      const refresh = (filename: string) => {
+        const changed = path.resolve(filename)
+        if (path.dirname(changed) !== blogDirectory || path.extname(changed) !== '.md') return
+        const module = server.moduleGraph.getModuleById(resolvedVirtualModuleId)
+        if (module) server.moduleGraph.invalidateModule(module)
+        server.ws.send({ type: 'full-reload' })
+      }
+      server.watcher.on('add', refresh)
+      server.watcher.on('change', refresh)
+      server.watcher.on('unlink', refresh)
+    }
+  }
 }
 
 function escapeXml(s: string): string {
@@ -322,7 +364,7 @@ export default defineConfig({
 
   // Cloudflare Pages: build output is .vitepress/dist (see package.json / README)
   cleanUrls: true,
-  srcExclude: ['README.md', 'data/kerja.md'],
+  srcExclude: ['README.md', 'BLOG.md', 'data/kerja.md'],
   sitemap: {
     hostname: siteUrl,
     // Every URL gets a real last-modified date (frontmatter date for posts, the
@@ -369,7 +411,7 @@ export default defineConfig({
   },
 
   vite: {
-    plugins: [kerjaShortcutsPlugin()],
+    plugins: [kerjaShortcutsPlugin(), blogPostsPlugin()],
     server: {
       // allow preview proxies (e.g. *.e2b.app) in dev
       allowedHosts: true,
@@ -918,6 +960,7 @@ ${items}
           { text: 'GDIPS', link: '/gdips' },
           { text: 'Timeline', link: '/timeline' },
           { text: 'Ecosystem', link: '/ecosystem' },
+          { text: 'Chess', link: '/catur' },
         ]
       }
     ],

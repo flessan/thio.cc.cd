@@ -2,7 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { animate, stagger } from 'animejs'
 import { freezeTransitions } from '../effects'
-import { blogPosts } from '../../blog-posts'
+import blogPosts from 'virtual:blog-posts'
 
 const search = ref('')
 const selectedCategory = ref('all')

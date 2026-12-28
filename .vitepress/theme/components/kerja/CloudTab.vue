@@ -195,7 +195,7 @@ onMounted(async () => {
               <a v-if="repo" :href="repo.url" target="_blank" rel="noopener">
                 {{ repo.owner }}/{{ repo.name }}
               </a>
-              <span v-else>—</span>
+              <span v-else>-</span>
             </dd>
           </div>
           <div class="kw-status-row">

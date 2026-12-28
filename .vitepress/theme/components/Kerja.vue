@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * /kerja — the workspace shell.
+ * /kerja - the workspace shell.
  *
  * Home keeps the original browser start page (search, shortcuts, pins, recent
  * searches). Today, Tasks, Weather and Cloud are the productivity additions,

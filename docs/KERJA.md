@@ -1,4 +1,4 @@
-# Kerja — personal workspace
+# Kerja - personal workspace
 
 `/kerja` is the personal workspace behind <https://thio.cc.cd/kerja>. It started
 as a browser start page (search engines, shortcuts, pins, recent searches) and
@@ -221,8 +221,8 @@ readable error instead of being used.
    For local development add `http://localhost:8788/api/auth/github/callback`.
 4. Under **Webhooks**, disable the webhook (this app does not need one).
 5. Repository permissions:
-   - **Contents: Read and write** — read and commit the workspace file.
-   - **Metadata: Read-only** — mandatory for every GitHub App.
+   - **Contents: Read and write** - read and commit the workspace file.
+   - **Metadata: Read-only** - mandatory for every GitHub App.
 6. Account permissions: none beyond the default.
 7. “Where can this GitHub App be installed?” → **Only on this account**.
 8. Create the App, then generate a **client secret**.
@@ -323,26 +323,26 @@ boundary, as with any local-first app.
 
 ## 6. Sync behaviour in detail
 
-1. **Connect** — `GET /api/auth/github/login` sets the state cookie and
+1. **Connect** - `GET /api/auth/github/login` sets the state cookie and
    redirects to GitHub. The callback verifies state, exchanges the code, checks
    the login against the allow-list, and confirms the App can see the private
    repository.
-2. **Check** — `GET /api/cloud/workspace` returns the current file, its SHA and
+2. **Check** - `GET /api/cloud/workspace` returns the current file, its SHA and
    parsed document, or `exists: false`.
-3. **Decide** (`kerja/cloud.ts`) — compare the remote SHA with the last synced
+3. **Decide** (`kerja/cloud.ts`) - compare the remote SHA with the last synced
    SHA, and the local fingerprint with the base fingerprint:
    - no cloud file → `create`
    - local changed, cloud unchanged → `push`
    - local unchanged, cloud changed → `pull`
    - neither changed → `up-to-date`
    - both changed → `conflict`
-4. **Sync to Cloud** — `PUT` with `{ doc, expectedSha }`. A stale SHA is
+4. **Sync to Cloud** - `PUT` with `{ doc, expectedSha }`. A stale SHA is
    rejected by the server with `409 conflict` and the current cloud file, so a
    second device can never be silently overwritten.
-5. **Restore from Cloud** — fetches, previews, asks for confirmation, replaces
+5. **Restore from Cloud** - fetches, previews, asks for confirmation, replaces
    the local document, and records the new base fingerprint. A safety copy of
    the previous local document can be downloaded from the Cloud tab first.
-6. **Conflict** — choose **Keep local** (force-push after review), **Use cloud**
+6. **Conflict** - choose **Keep local** (force-push after review), **Use cloud**
    (pull and replace), or **Review differences** (task-by-task diff summary).
    Nothing is written until one of those is chosen.
 
@@ -398,11 +398,11 @@ stages in order.
 
 ## 8a. Region data and the atlas
 
-- `data/bmkg-locations.json` — one representative BMKG `adm4` per
+- `data/bmkg-locations.json` - one representative BMKG `adm4` per
   kabupaten/kota, joined with coordinates, capital, area and population.
-- `data/wilayah-provinces.json` — the 38 provinces with capital, area,
+- `data/wilayah-provinces.json` - the 38 provinces with capital, area,
   population, regency count and island group, used for browsing and search.
-- `public/geo/indonesia-provinces.geojson` — simplified province polygons for
+- `public/geo/indonesia-provinces.geojson` - simplified province polygons for
   the atlas (fetched only when the map is opened).
 
 Sources and provenance:
