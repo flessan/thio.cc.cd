@@ -1,54 +1,85 @@
-import { existsSync, readFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync
+} from 'node:fs'
+import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { blogPosts } from '../.vitepress/blog-posts'
+import { getBlogPosts, parseBlogFrontmatter } from '../.vitepress/blog-posts'
 
 const root = process.cwd()
-
-function frontmatterValue(markdown: string, key: string): string {
-  const frontmatter = markdown.match(/^---\s*\n([\s\S]*?)\n---/m)?.[1]
-  if (!frontmatter) throw new Error('Missing YAML frontmatter')
-  const line = frontmatter.split('\n').find((item) => item.startsWith(key + ':'))
-  if (!line) throw new Error('Missing frontmatter field: ' + key)
-  const value = line.slice(key.length + 1).trim()
-  return value.startsWith('"') && value.endsWith('"') ? value.slice(1, -1) : value
-}
+const blogDirectory = path.join(root, 'blog')
 
 describe('blog catalogue', () => {
-  it('uses unique slugs and sorts newest articles first', () => {
-    const slugs = blogPosts.map((post) => post.slug)
-    expect(new Set(slugs).size).toBe(slugs.length)
+  it('automatically includes every Markdown article and sorts newest first', () => {
+    const posts = getBlogPosts(blogDirectory)
+    const files = readdirSync(blogDirectory)
+      .filter(file => file.endsWith('.md') && file !== 'index.md')
+      .map(file => file.replace(/\.md$/, ''))
+      .sort()
 
-    for (const post of blogPosts) {
-      expect(post.date, post.slug + ' uses an ISO calendar date').toMatch(/^\d{4}-\d{2}-\d{2}$/)
-    }
+    expect(posts.map(post => post.slug).sort()).toEqual(files)
+    expect(new Set(posts.map(post => post.slug)).size).toBe(posts.length)
 
-    for (let index = 1; index < blogPosts.length; index += 1) {
-      expect(blogPosts[index - 1].date >= blogPosts[index].date).toBe(true)
+    for (let index = 1; index < posts.length; index += 1) {
+      expect(posts[index - 1].date >= posts[index].date).toBe(true)
     }
   })
 
-  it('keeps every catalogue entry aligned with its article metadata and cover', () => {
-    for (const post of blogPosts) {
-      const articlePath = path.join(root, 'blog', post.slug + '.md')
+  it('uses article frontmatter as metadata and checks local covers', () => {
+    const posts = getBlogPosts(blogDirectory)
+
+    for (const post of posts) {
+      const articlePath = path.join(blogDirectory, post.slug + '.md')
       expect(existsSync(articlePath), post.slug + ' article exists').toBe(true)
 
       const markdown = readFileSync(articlePath, 'utf8')
-      expect(frontmatterValue(markdown, 'date'), post.slug + ' date').toBe(post.date)
+      const frontmatter = parseBlogFrontmatter(markdown)
+      expect(post.title, post.slug + ' title').toBe(frontmatter.title)
+      expect(post.date, post.slug + ' date').toBe(frontmatter.date)
 
-      const image = frontmatterValue(markdown, 'image')
-      expect(image, post.slug + ' catalogue image').toBe(post.image)
-
-      const cover = markdown.match(/<BlogCover\b[^>]*\bsrc="([^"]+)"/)?.[1]
-      expect(cover, post.slug + ' has a cover component').toBe(post.image)
-      expect(post.image.toLowerCase()).not.toContain('license-summary')
+      const cover = markdown.match(/<BlogCover\b[^>]*\bsrc=["']([^"']+)["']/i)?.[1]
+      expect(post.image, post.slug + ' cover').toBe(frontmatter.image ?? cover ?? '/images/flessan-banner.webp')
 
       if (post.image.startsWith('/')) {
         expect(
           existsSync(path.join(root, 'public', post.image.slice(1))),
-          post.slug + ' local image exists'
+          post.slug + ' local cover exists'
         ).toBe(true)
       }
+    }
+  })
+
+  it('discovers a new Markdown file without editing a catalogue', () => {
+    const temporaryDirectory = mkdtempSync(path.join(os.tmpdir(), 'thio-blog-'))
+    try {
+      writeFileSync(path.join(temporaryDirectory, 'new-note.md'), \`---
+title: "A new note"
+date: "2026-12-28"
+description: "A note added directly to the blog folder."
+category: "Build notes"
+inLanguage: "en"
+topics:
+  - "Vite"
+  - "Markdown"
+---
+# A new note
+\`)
+      const posts = getBlogPosts(temporaryDirectory)
+      expect(posts).toHaveLength(1)
+      expect(posts[0]).toMatchObject({
+        slug: 'new-note',
+        title: 'A new note',
+        date: '2026-12-28',
+        category: 'Build notes',
+        topics: ['Vite', 'Markdown']
+      })
+    } finally {
+      rmSync(temporaryDirectory, { recursive: true, force: true })
     }
   })
 })
