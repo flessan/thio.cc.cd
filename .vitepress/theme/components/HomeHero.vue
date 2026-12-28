@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { blogPosts } from '../../blog-posts'
+import blogPosts from 'virtual:blog-posts'
 import { motionLevel } from '../effects'
 import SearchDock from './SearchDock.vue'
 
