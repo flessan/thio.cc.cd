@@ -43,3 +43,7 @@ Write normally in Markdown. Headings, links, code blocks, images, and lists work
 - `inLanguage`: `en` or `id`; defaults to `en`.
 
 No catalogue file or navigation entry needs to be edited. During `pnpm dev`, adding, changing, or removing a Markdown file in `blog/` refreshes the archive automatically.
+
+## Before publishing
+
+Run `pnpm run check` to typecheck the site, run the tests, and build the production output.
